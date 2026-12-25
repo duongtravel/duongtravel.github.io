@@ -1,3845 +1,1889 @@
-/* Template: Aria - Business HTML Landing Page Template
-   Author: Inovatik
-   Created: Jul 2019
-   Description: Master CSS file
+/*
+    Viết theo hướng điện thoại trước: phần gốc là màn hình nhỏ,
+    các khối @media (min-width) phía dưới mở rộng dần cho máy tính bảng và máy tính.
 */
 
-/*****************************************
-Table Of Contents:
-
-01. General Styles
-02. Preloader
-03. Navigation
-04. Header
-05. Intro
-06. Description
-07. Services
-08. Details 1
-09. Details 2
-10. Testimonials
-11. Call Me
-12. Projects
-13. Project Lightboxes
-14. Team
-15. About
-16. Contact
-17. Footer
-18. Copyright
-19. Back To Top Button
-20. Extra Pages
-21. Media Queries
-******************************************/
-
-/*****************************************
-Colors:
-
-- Backgrounds - light gray #fbfbfb
-- Background - dark blue #153e52
-- Backgrounds navbar, footer - dark gray #113448
-- Buttons, bullets, icons - green #14bf98
-- Headings text - black #484a46
-- Body text - gray #787976
-- Body text - light gray #dfe5ec
-******************************************/
-
-
-/******************************/
-/*     01. General Styles     */
-/******************************/
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
-@font-face {
-	font-family: 'nunito';
-	src: url('/webfonts/Nunito-Regular.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
+/* ---------- Nền tảng ---------- */
+:root {
+    --navy: #113448;
+    --navy-deep: #0b2535;
+    --teal: #14bf98;
+    --teal-hover: #2fd3ae;
+    --teal-ink: #08745c;
+    --teal-wash: #e8f8f4;
+    --gold: #ffd700;
+    --zalo: #0068ff;
+    --ink: #24343f;
+    --muted: #55646f;
+    --line: #dde4e9;
+    --field: #b9c5cd;
+    --tint: #f5f8fa;
+    --radius: 12px;
+    --gutter: 1rem;
+    --header-h: 56px;
+    --bar-h: 56px;
 }
 
-/* @font-face {
-	font-family: 'nunito-bold';
-	src: url('/webfonts/Nunito-Bold.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
-} */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-body,
 html {
-    width: 100%;
-	height: 100%;
-	font-family: "Nunito";
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top));
+    -webkit-text-size-adjust: 100%;
 }
 
-body, p {
-	color: #787976; 
-	font: 400 1rem/1.5625rem "Nunito";
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1rem/1.55 "Nunito", system-ui, sans-serif;
 }
 
-.p-large {
-	font: 400 1.125rem/1.625rem "Nunito";
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+legend {
+    margin: 0;
+    padding: 0;
 }
 
-.p-small {
-	font: 400 0.875rem/1.375rem "Nunito";
+ul,
+ol {
+    list-style: none;
 }
 
-.p-heading {
-	margin-bottom: 3.5rem;
-	text-align: center;
+fieldset {
+    min-width: 0;
+    border: 0;
 }
 
-.li-space-lg li {
-	margin-bottom: 0.375rem;
-	justify-content: right;
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
-.li-space-lg li .media-body {
-	flex: unset;
-}
-
-.indent {
-	padding-left: 1.25rem;
-}
-
-h1 {
-	color: #484a46;
-	font: 700 2.5rem/3rem "Nunito";
+h1,
+h2,
+h3,
+h4 {
+    color: var(--navy);
+    font-weight: 800;
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
 h2 {
-	color: #484a46;
-	font: 700 1.75rem/2.125rem "Nunito";
+    font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
 }
 
 h3 {
-	color: #484a46;
-	font: 700 1.375rem/1.75rem "Nunito";
+    font-size: 1.125rem;
 }
 
 h4 {
-	color: #484a46;
-	font: 700 1.25rem/1.625rem "Nunito";
-}
-
-h5 {
-	color: #484a46;
-	font: 700 1.125rem/1.5rem "Nunito";
-}
-
-h6 {
-	color: #484a46;
-	font: 700 1rem/1.375rem "Nunito";
+    font-size: 1.0625rem;
 }
 
 a {
-	color: #787976;
-	text-decoration: underline;
+    color: var(--teal-ink);
 }
 
-a:hover {
-	color: #787976;
-	text-decoration: underline;
-}
-
-a.green {
-	color: #14bf98;
-}
-
-a.white,
-.white {
-	color: #dfe5ec;
-}
-
-.testimonial-text {
-	font-style: italic;
-}
-
-.testimonial-author {
-	font: 700 1rem/1.375rem "Nunito";
-}
-
-strong {
-	color: #484a46;
-}
-
-.section-title {
-	color: #14bf98;
-	font-weight: bold;
-	font: 500 0.9125rem/1.325rem "Nunito";
-}
-
-.btn-solid-reg {
-	display: inline-block;
-	padding: 0.8rem 1rem 0.8rem 1rem;
-	border: 0.125rem solid #14bf98;
-	border-radius: 0.25rem;
-	background-color: #14bf98;
-	color: #fff;
-	font: 700 0.75rem/0 "Nunito";
-	text-decoration: none;
-	transition: all 0.2s;
-}
-
-.btn-solid-reg:hover {
-	background-color: transparent;
-	color: #14bf98;
-	text-decoration: none;
-}
-
-.btn-solid-lg {
-	display: inline-block;
-	padding: 1.375rem 2.125rem 1.375rem 2.125rem;
-	border: 0.125rem solid #14bf98;
-	border-radius: 0.25rem;
-	background-color: #14bf98;
-	color: #fff;
-	font: 700 0.75rem/0 "Nunito";
-	text-decoration: none;
-	transition: all 0.2s;
-}
-
-.btn-solid-lg:hover {
-	background-color: transparent;
-	color: #14bf98;
-	text-decoration: none;
-}
-
-.btn-outline-reg {
-	display: inline-block;
-	padding: 1.1875rem 1.875rem 1.1875rem 1.875rem;
-	border: 0.125rem solid #787976;
-	border-radius: 0.25rem;
-	background-color: transparent;
-	color: #787976;
-	font: 700 0.75rem/0 "Nunito";
-	text-decoration: none;
-	transition: all 0.2s;
-}
-
-.btn-outline-reg:hover {
-	background-color: #787976;
-	color: #fff;
-	text-decoration: none;
-}
-
-.btn-outline-lg {
-	display: inline-block;
-	padding: 1.375rem 2.125rem 1.375rem 2.125rem;
-	border: 0.125rem solid #787976;
-	border-radius: 0.25rem;
-	background-color: transparent;
-	color: #787976;
-	font: 700 0.75rem/0 "Nunito";
-	text-decoration: none;
-	transition: all 0.2s;
-}
-
-.btn-outline-lg:hover {
-	background-color: #787976;
-	color: #fff;
-	text-decoration: none;
-}
-
-.btn-outline-sm {
-	display: inline-block;
-	padding: 1rem 1.625rem 0.9375rem 1.625rem;
-	border: 0.125rem solid #787976;
-	border-radius: 0.25rem;
-	background-color: transparent;
-	color: #787976;
-	font: 700 0.75rem/0 "Nunito";
-	text-decoration: none;
-	transition: all 0.2s;
-}
-
-.btn-outline-sm:hover {
-	background-color: #787976;
-	color: #fff;
-	text-decoration: none;
-}
-
-.form-group {
-	position: relative;
-	margin-bottom: 1.25rem;
-}
-
-.form-group.has-error.has-danger {
-	margin-bottom: 0.625rem;
-}
-
-.form-group.has-error.has-danger .help-block.with-errors ul {
-	margin-top: 0.375rem;
-}
-
-.label-control {
-	position: absolute;
-	top: 0.8125rem;
-	left: 1.375rem;
-	color: #787976;
-	opacity: 1;
-	font: 400 0.875rem/1.375rem "Nunito";
-	cursor: text;
-	transition: all 0.2s ease;
-}
-
-/* IE10+ hack to solve lower label text position compared to the rest of the browsers */
-@media screen and (-ms-high-contrast: active), screen and (-ms-high-contrast: none) {  
-	.label-control {
-		top: 0.9375rem;
-	}
-}
-
-.form-control-input:focus + .label-control,
-.form-control-input.notEmpty + .label-control,
-.form-control-textarea:focus + .label-control,
-.form-control-textarea.notEmpty + .label-control {
-	top: 0.125rem;
-	opacity: 1;
-	font-size: 0.75rem;
-	font-weight: 500;
-}
-
-.form-control-input,
-.form-control-select {
-	display: block; /* needed for proper display of the label in Firefox, IE, Edge */
-	width: 100%;
-	padding-top: 1.25rem;
-	padding-bottom: 0.25rem;
-	padding-left: 1.3125rem;
-	border: 1px solid #dadada;
-	border-radius: 0.25rem;
-	background-color: #fff;
-	color: #787976;
-	font: 400 0.875rem/1.375rem "Nunito";
-	transition: all 0.2s;
-	-webkit-appearance: none; /* removes inner shadow on form inputs on ios safari */
-}
-
-.form-control-select {
-	padding-top: 0.5rem;
-	padding-bottom: 0.5rem;
-	height: 3rem;
-}
-
-/* IE10+ hack to solve lower label text position compared to the rest of the browsers */
-@media screen and (-ms-high-contrast: active), screen and (-ms-high-contrast: none) {  
-	.form-control-input {
-		padding-top: 1.25rem;
-		padding-bottom: 0.75rem;
-		line-height: 1.75rem;
-	}
-
-	.form-control-select {
-		padding-top: 0.875rem;
-		padding-bottom: 0.75rem;
-		height: 3.125rem;
-		line-height: 2.125rem;
-	}
-}
-
+button,
+input,
 select {
-    /* you should keep these first rules in place to maintain cross-browser behavior */
-    -webkit-appearance: none;
-	-moz-appearance: none;
-	-ms-appearance: none;
-    -o-appearance: none;
+    font: inherit;
+    color: inherit;
+}
+
+a,
+button,
+label,
+summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(20, 191, 152, 0.2);
+}
+
+button,
+summary {
+    cursor: pointer;
+}
+
+small {
+    font-size: 0.875rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+.wrap {
+    width: min(1160px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: #fff;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+.section {
+    padding-block: 2.5rem;
+}
+
+.section--tint {
+    background: var(--tint);
+}
+
+.section--navy {
+    background: var(--navy);
+    color: #d6e2e9;
+}
+
+.section--navy .section-head h2 {
+    color: #fff;
+}
+
+.section-head {
+    max-width: 42rem;
+    margin-bottom: 1.25rem;
+}
+
+.section-head p {
+    margin-top: 0.375rem;
+}
+
+/* Dải cuộn ngang, tràn ra sát mép màn hình */
+.strip {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+    display: none;
+}
+
+.strip > * {
+    flex: none;
+    scroll-snap-align: start;
+}
+
+/* ---------- Nút ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.5rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn--lg {
+    min-height: 52px;
+}
+
+.btn--teal {
+    background: var(--teal);
+    color: var(--navy-deep);
+}
+
+.btn--ghost {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+}
+
+.btn--line {
+    border-color: var(--field);
+    background: #fff;
+    color: var(--navy);
+}
+
+.btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+}
+
+/* ---------- Nhóm lựa chọn (dùng chung: bảng giá, lịch trình, tính giá) ---------- */
+.chips {
+    display: grid;
+    gap: 0.375rem;
+}
+
+.chips--2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.chips--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.chips--4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.chips legend,
+.field > span {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.chips label {
+    position: relative;
+    display: grid;
+}
+
+.chips input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chips button,
+.chips label span {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    padding: 0.25rem;
+    border: 1px solid var(--field);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+}
+
+.chips button[aria-pressed="true"],
+.chips input:checked + span {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--navy-deep);
+    font-weight: 800;
+}
+
+.chips--main input:checked + span {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+}
+
+.chips input:focus-visible + span {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+/* ---------- Mục gập mở ---------- */
+.fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 48px;
+    padding-block: 0.5rem;
+    list-style: none;
+}
+
+.fold summary::-webkit-details-marker {
+    display: none;
+}
+
+.fold summary::after {
+    content: "";
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin: -0.25rem 0.25rem 0 0;
+    border: solid var(--teal-ink);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+}
+
+.fold[open] > summary::after {
+    margin-top: 0.25rem;
+    transform: rotate(-135deg);
+}
+
+/* ---------- Thanh điều hướng ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    background: var(--navy);
+}
+
+.site-header__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: var(--header-h);
+}
+
+.brand {
+    padding-block: 0.25rem;
+}
+
+.brand img {
+    width: auto;
+    height: 40px;
+}
+
+.header-call,
+.header-zalo {
+    display: none;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.header-zalo {
+    background: var(--zalo);
+    color: #fff;
+}
+
+.site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+    padding: 0 var(--gutter) 1rem;
+    background: var(--navy);
+    box-shadow: 0 12px 20px rgba(11, 37, 53, 0.35);
+}
+
+.site-nav.is-open {
+    display: grid;
+}
+
+.site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav a.is-current {
+    color: var(--teal);
+}
+
+.menu-toggle {
+    width: 48px;
+    height: 48px;
+    margin-right: -0.625rem;
+    border: 0;
+    background: none;
+    color: #fff;
+}
+
+.menu-toggle span,
+.menu-toggle span::before,
+.menu-toggle span::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.menu-toggle span {
+    position: relative;
+    margin-inline: auto;
+}
+
+.menu-toggle span::before,
+.menu-toggle span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-toggle span::before {
+    top: -8px;
+}
+
+.menu-toggle span::after {
+    top: 8px;
+}
+
+.menu-toggle[aria-expanded="true"] span {
+    background: none;
+}
+
+.menu-toggle[aria-expanded="true"] span::before {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span::after {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- Đầu trang: ảnh ở trên, chữ nằm trên nền navy ---------- */
+.hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy);
+    color: #fff;
+}
+
+.hero__photo {
+    position: relative;
+    display: block;
+}
+
+.hero__photo img {
+    width: 100%;
+    height: clamp(230px, 40vh, 340px);
+    object-fit: cover;
+    object-position: 50% 55%;
+}
+
+.hero__photo::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 -1px;
+    background: linear-gradient(rgba(17, 52, 72, 0), var(--navy));
+}
+
+.hero__grid {
+    position: relative;
+    margin-top: -1.75rem;
+    padding-bottom: 1.75rem;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: clamp(1.875rem, 1.2rem + 3.4vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+}
+
+.hero__copy p {
+    max-width: 34rem;
+    margin-block: 0.625rem 1.125rem;
+}
+
+.hero-card {
+    margin-top: 1.5rem;
+}
+
+.hero-card h2 {
+    color: #fff;
+    font-size: 1.125rem;
+}
+
+.hero-card ul {
+    margin-top: 0.625rem;
+}
+
+.hero-card li,
+.ticks li {
+    position: relative;
+    padding-left: 1.75rem;
+}
+
+.hero-card li + li {
+    margin-top: 0.5rem;
+}
+
+.hero-card li::before,
+.ticks li::before {
+    content: "";
+    position: absolute;
+    top: 0.45em;
+    left: 0.125rem;
+    width: 0.85em;
+    height: 0.45em;
+    border: solid var(--teal);
+    border-width: 0 0 3px 3px;
+    transform: rotate(-45deg);
+}
+
+.hero-card__call {
+    display: none;
+}
+
+/* ---------- Giới thiệu ---------- */
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.intro__text p {
+    margin-top: 0.625rem;
+}
+
+.spots figure {
+    position: relative;
+    overflow: hidden;
+    width: 74vw;
+    max-width: 320px;
+    border-radius: var(--radius);
+}
+
+.spots img {
+    width: 100%;
+}
+
+.spots figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2rem 0.875rem 0.625rem;
+    background: linear-gradient(transparent, rgba(11, 37, 53, 0.88));
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* ---------- Bảng giá ---------- */
+.pricing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.board {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.board .chips {
+    display: none;
+    padding: 0.75rem;
+}
+
+.js .board .chips {
+    display: grid;
+}
+
+#price-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#price-table th,
+#price-table td {
+    padding: 0.375rem 0.25rem;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+#price-table tr > :first-child {
+    width: 33%;
+    padding-left: 0.75rem;
+    text-align: left;
+}
+
+#price-table thead th {
+    padding-block: 0.625rem;
+    color: var(--navy);
+    font-weight: 800;
+}
+
+#price-table tbody th {
+    font-weight: 400;
+}
+
+#price-table .group th {
+    padding-block: 0.5rem;
+    background: var(--teal-wash);
+    color: var(--navy);
+    font-weight: 800;
+}
+
+#price-table [data-min] th {
+    white-space: nowrap;
+}
+
+#price-table [data-min] td {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.price-pick {
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--field);
+    text-underline-offset: 4px;
+}
+
+td:last-child > .price-pick {
+    color: var(--teal-ink);
+    font-weight: 800;
+}
+
+.price-pick:active {
+    background: var(--teal-wash);
+}
+
+.perks td,
+.perks th {
+    padding-block: 0.625rem !important;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}
+
+.tag {
+    display: inline-block;
+    margin-left: 0.375rem;
+    padding: 0 0.5rem;
+    border-radius: 6px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-size: 0.8125rem;
+}
+
+.board__hint {
+    display: none;
+    padding: 0 0.75rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.js .board__hint {
+    display: block;
+}
+
+.terms {
+    border-top: 1px solid var(--line);
+}
+
+.terms .fold {
+    border-bottom: 1px solid var(--line);
+}
+
+.terms .fold > :last-child {
+    margin-bottom: 1rem;
+}
+
+.ticks li + li,
+.notes li + li {
+    margin-top: 0.5rem;
+}
+
+.mini {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mini th,
+.mini td {
+    padding: 0.375rem 0;
+    font-weight: 400;
+    text-align: left;
+}
+
+.mini td {
+    font-weight: 800;
+    text-align: right;
+}
+
+/* ---------- Tính giá ---------- */
+.calc {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+}
+
+.js .calc {
+    display: grid;
+}
+
+.calc__form,
+.quote {
+    padding: 1rem;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.fields--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+}
+
+.field {
+    display: block;
+    min-width: 0;
+}
+
+.field select,
+.field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 0.625rem;
+    border: 1px solid var(--field);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.field input::placeholder {
+    color: #6b7a84;
+}
+
+.counts {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.375rem 0.375rem 0.375rem 0.75rem;
+}
+
+.count + .count {
+    border-top: 1px solid var(--line);
+}
+
+.count label {
+    min-width: 0;
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.count small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.stepper {
+    display: grid;
+    flex: none;
+    grid-template-columns: 46px 44px 46px;
+}
+
+.stepper button {
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--teal-wash);
+    color: var(--navy);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stepper button:disabled {
+    background: var(--tint);
+    color: #a9b5bd;
+    cursor: default;
+}
+
+.stepper input {
+    width: 100%;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1.125rem;
+    font-weight: 800;
+    text-align: center;
+    appearance: textfield;
+}
+
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+    margin: 0;
     appearance: none;
-    background-image: url('../images/down-arrow.png');
-    background-position: 96% 50%;
-    background-repeat: no-repeat;
-    outline: none;
 }
 
-select::-ms-expand {
-    display: none; /* removes the ugly default down arrow on select form field in IE11 */
+.fold--calc {
+    border-block: 1px solid var(--line);
 }
 
-.form-control-textarea {
-	display: block; /* used to eliminate a bottom gap difference between Chrome and IE/FF */
-	width: 100%;
-	height: 8rem; /* used instead of html rows to normalize height between Chrome and IE/FF */
-	padding-top: 1.25rem;
-	padding-left: 1.3125rem;
-	border: 1px solid #dadada;
-	border-radius: 0.25rem;
-	background-color: #fff;
-	color: #787976;
-	font: 400 1rem/1.5625rem "Nunito";
-	transition: all 0.2s;
+.fold--calc summary {
+    color: var(--teal-ink);
+    font-weight: 800;
 }
 
-.form-control-input:focus,
-.form-control-select:focus,
-.form-control-textarea:focus {
-	border: 1px solid #a1a1a1;
-	outline: none; /* Removes blue border on focus */
+.fold--calc .chips {
+    margin-block: 1rem;
 }
 
-.form-control-input:hover,
-.form-control-select:hover,
-.form-control-textarea:hover {
-	border: 1px solid #a1a1a1;
+.quote {
+    background: var(--teal-wash);
 }
 
-.checkbox {
-	font: 400 0.875rem/1.375rem "Nunito";
+.quote__lines {
+    margin-top: 0.5rem;
+    font-variant-numeric: tabular-nums;
 }
 
-input[type='checkbox'] {
-	vertical-align: -15%;
-	margin-right: 0.375rem;
+.quote__lines div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid rgba(17, 52, 72, 0.14);
 }
 
-/* IE10+ hack to raise checkbox field position compared to the rest of the browsers */
-@media screen and (-ms-high-contrast: active), screen and (-ms-high-contrast: none) {  
-	input[type='checkbox'] {
-		vertical-align: -9%;
-	}
+.quote__lines small {
+    display: block;
+    color: var(--muted);
 }
 
-.form-control-submit-button {
-	display: inline-block;
-	width: 100%;
-	height: 3.125rem;
-	border: 0.125rem solid #14bf98;
-	border-radius: 0.25rem;
-	background-color: #14bf98;
-	color: #fff;
-	font: 700 0.75rem/1.75rem "Nunito";
-	cursor: pointer;
-	transition: all 0.2s;
+.quote__lines dd {
+    color: var(--navy);
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.form-control-submit-button:hover {
-	background-color: transparent;
-	color: #14bf98;
+.quote__total {
+    margin-top: 1rem;
 }
 
-/* Form Success And Error Message Formatting */
-#lmsgSubmit.h3.text-center.tada.animated,
-#cmsgSubmit.h3.text-center.tada.animated,
-#pmsgSubmit.h3.text-center.tada.animated,
-#lmsgSubmit.h3.text-center,
-#cmsgSubmit.h3.text-center,
-#pmsgSubmit.h3.text-center {
-	display: block;
-	margin-bottom: 0;
-	color: #b93636;
-	font: 400 1.125rem/1rem "Nunito";
+.quote__total span {
+    display: block;
+    font-weight: 700;
 }
 
-.help-block.with-errors .list-unstyled {
-	color: #787976;
-	font-size: 0.75rem;
-	line-height: 1.125rem;
-	text-align: left;
+.quote__total strong {
+    color: var(--navy);
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
 }
 
-.help-block.with-errors ul {
-	margin-bottom: 0;
-}
-/* end of form success and error message formatting */
-
-/* Form Success And Error Message Animation - Animate.css */
-@-webkit-keyframes tada {
-	from {
-		-webkit-transform: scale3d(1, 1, 1);
-		-ms-transform: scale3d(1, 1, 1);
-		transform: scale3d(1, 1, 1);
-	}
-	10%, 20% {
-		-webkit-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
-		-ms-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
-		transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
-	}
-	30%, 50%, 70%, 90% {
-		-webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-		-ms-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-		transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-	}
-	40%, 60%, 80% {
-		-webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-		-ms-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-		transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-	}
-	to {
-		-webkit-transform: scale3d(1, 1, 1);
-		-ms-transform: scale3d(1, 1, 1);
-		transform: scale3d(1, 1, 1);
-	}
+.quote__note {
+    margin-block: 0.375rem 1rem;
+    font-size: 0.9375rem;
 }
 
-@keyframes tada {
-	from {
-		-webkit-transform: scale3d(1, 1, 1);
-		-ms-transform: scale3d(1, 1, 1);
-		transform: scale3d(1, 1, 1);
-	}
-	10%, 20% {
-		-webkit-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
-		-ms-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
-		transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
-	}
-	30%, 50%, 70%, 90% {
-		-webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-		-ms-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-		transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
-	}
-	40%, 60%, 80% {
-		-webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-		-ms-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-		transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
-	}
-	to {
-		-webkit-transform: scale3d(1, 1, 1);
-		-ms-transform: scale3d(1, 1, 1);
-		transform: scale3d(1, 1, 1);
-	}
+.quote .btn {
+    width: 100%;
 }
 
-.tada {
-	-webkit-animation-name: tada;
-	animation-name: tada;
+.quote .btn--line {
+    margin-top: 0.5rem;
 }
 
-.animated {
-	-webkit-animation-duration: 1s;
-	animation-duration: 1s;
-	-webkit-animation-fill-mode: both;
-	animation-fill-mode: both;
-}
-/* end of form success and error message animation - Animate.css */
-
-/* Fade-move Animation For Lightbox - Magnific Popup */
-/* at start */
-.my-mfp-slide-bottom .zoom-anim-dialog {
-	opacity: 0;
-	transition: all 0.2s ease-out;
-	-webkit-transform: translateY(-1.25rem) perspective(37.5rem) rotateX(10deg);
-	-ms-transform: translateY(-1.25rem) perspective(37.5rem) rotateX(10deg);
-	transform: translateY(-1.25rem) perspective(37.5rem) rotateX(10deg);
+.quote__status {
+    margin-top: 0.5rem;
+    color: var(--teal-ink);
+    font-weight: 700;
 }
 
-/* animate in */
-.my-mfp-slide-bottom.mfp-ready .zoom-anim-dialog {
-	opacity: 1;
-	-webkit-transform: translateY(0) perspective(37.5rem) rotateX(0); 
-	-ms-transform: translateY(0) perspective(37.5rem) rotateX(0); 
-	transform: translateY(0) perspective(37.5rem) rotateX(0); 
+.quote__status:empty {
+    display: none;
 }
 
-/* animate out */
-.my-mfp-slide-bottom.mfp-removing .zoom-anim-dialog {
-	opacity: 0;
-	-webkit-transform: translateY(-0.625rem) perspective(37.5rem) rotateX(10deg); 
-	-ms-transform: translateY(-0.625rem) perspective(37.5rem) rotateX(10deg); 
-	transform: translateY(-0.625rem) perspective(37.5rem) rotateX(10deg); 
+/* ---------- Lịch trình ---------- */
+.tour-durations,
+.tour-tabs {
+    display: none;
 }
 
-/* dark overlay, start state */
-.my-mfp-slide-bottom.mfp-bg {
-	opacity: 0;
-	transition: opacity 0.2s ease-out;
+.js .tour-durations {
+    display: grid;
 }
 
-/* animate in */
-.my-mfp-slide-bottom.mfp-ready.mfp-bg {
-	opacity: 0.8;
-}
-/* animate out */
-.my-mfp-slide-bottom.mfp-removing.mfp-bg {
-	opacity: 0;
-}
-/* end of fade-move animation for lightbox - magnific popup */
-
-/* Fade Animation For Image Slider - Magnific Popup */
-@-webkit-keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
+.js .tour-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+    margin-block: 0.5rem 1.25rem;
 }
 
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
+.tour-tabs button {
+    min-height: 48px;
+    padding: 0.25rem 0.375rem;
+    border: 1px solid var(--field);
+    border-radius: 8px;
+    background: #fff;
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
-.fadeIn {
-	-webkit-animation: fadeIn 0.6s;
-	animation: fadeIn 0.6s;
+.tour-tabs button[aria-selected="true"] {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
 }
 
-@-webkit-keyframes fadeOut {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
-	}
+.tour {
+    margin-bottom: 2rem;
 }
 
-@keyframes fadeOut {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
-	}
+.js .tour {
+    display: none;
+    margin-bottom: 0;
 }
 
-.fadeOut {
-	-webkit-animation: fadeOut 0.8s;
-	animation: fadeOut 0.8s;
-}
-/* end of fade animation for image slider - magnific popup */
-
-
-/*************************/
-/*     02. Preloader     */
-/*************************/
-.spinner-wrapper {
-	position: fixed;
-	z-index: 999999;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	background: #113448;
+.js .tour.is-active {
+    display: block;
 }
 
-.spinner {
-	position: absolute;
-	top: 50%; /* centers the loading animation vertically one the screen */
-	left: 50%; /* centers the loading animation horizontally one the screen */
-	width: 3.75rem;
-	height: 1.25rem;
-	margin: -0.625rem 0 0 -1.875rem; /* is width and height divided by two */ 
-	text-align: center;
+.tour__head {
+    display: grid;
+    gap: 0.875rem;
+    margin-bottom: 1rem;
 }
 
-.spinner > div {
-	display: inline-block;
-	width: 1rem;
-	height: 1rem;
-	border-radius: 100%;
-	background-color: #fff;
-	-webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;
-	animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+.tour__head h3 {
+    font-size: 1.25rem;
 }
 
-.spinner .bounce1 {
-	-webkit-animation-delay: -0.32s;
-	animation-delay: -0.32s;
+.tour__head p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
 }
 
-.spinner .bounce2 {
-	-webkit-animation-delay: -0.16s;
-	animation-delay: -0.16s;
+.days > li {
+    position: relative;
+    padding: 0 0 0.375rem 1.375rem;
+    border-left: 2px solid var(--line);
 }
 
-@-webkit-keyframes sk-bouncedelay {
-	0%, 80%, 100% { -webkit-transform: scale(0); }
-	40% { -webkit-transform: scale(1.0); }
+.days > li::before {
+    content: "";
+    position: absolute;
+    top: 1.0625rem;
+    left: -8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px #fff;
 }
 
-@keyframes sk-bouncedelay {
-	0%, 80%, 100% { 
-		-webkit-transform: scale(0);
-		-ms-transform: scale(0);
-		transform: scale(0);
-	} 40% { 
-		-webkit-transform: scale(1.0);
-		-ms-transform: scale(1.0);
-		transform: scale(1.0);
-	}
+.days h4 span {
+    display: block;
+    color: var(--teal-ink);
+    font-size: 0.9375rem;
 }
 
-
-/**************************/
-/*     03. Navigation     */
-/**************************/
-.navbar-custom {
-	padding-top: 0.375rem;
-	padding-bottom: 0.375rem;
-	background-color: #113448;
-	box-shadow: 0 0.0625rem 0.375rem 0 rgba(0, 0, 0, 0.1);
-	font: 600 0.875rem/0.875rem "Nunito";
-	transition: all 0.2s;
+.days ul {
+    padding-bottom: 0.75rem;
 }
 
-.navbar-custom .navbar-brand {
-	font-size: 0;
+.days ul li {
+    padding-block: 0.3125rem;
 }
 
-.navbar-custom .navbar-brand.logo-image img {
-    width: 100px;
-	/* height: 2rem; */
-	/* -webkit-backface-visibility: hidden; */
+.days time {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
 }
 
-.navbar-custom .navbar-brand.logo-text {
-	margin-top: 0.25rem;
-	margin-bottom: 0.25rem;
-	font: 700 2.25rem/1.5rem "Nunito";
-	color: #fff;
-	text-decoration: none;
+/* ---------- Thuê xe: điện thoại xếp dạng danh sách, chạm cả hàng để tính giá ---------- */
+.bikes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
 }
 
-.navbar-custom .navbar-nav {
-	margin-top: 0.75rem;
-	margin-bottom: 0.5rem;
+.bike {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--line);
 }
 
-.navbar-custom .nav-item .nav-link {
-	padding: 0.625rem 0.75rem 0.625rem 0.75rem;
-	color: #fff;
-	text-decoration: none;
-	text-transform: uppercase;
-	transition: all 0.2s ease;
-	font-weight: bold;
-	font-family: "Nunito";
-	font-size: large;
+.bike h3 {
+    grid-area: 1 / 1;
+    font-size: 1.0625rem;
 }
 
-.navbar-custom .nav-item .nav-link:hover,
-.navbar-custom .nav-item .nav-link.active {
-	color: #14bf98;
-	text-decoration: underline;
+.bike__type {
+    grid-area: 2 / 1;
+    color: var(--muted);
+    font-size: 0.9375rem;
 }
 
-/* Dropdown Menu */
-.navbar-custom .dropdown:hover > .dropdown-menu {
-	display: block; /* this makes the dropdown menu stay open while hovering it */
-	min-width: auto;
-	animation: fadeDropdown 0.2s; /* required for the fade animation */
+.bike > p {
+    display: none;
 }
 
-@keyframes fadeDropdown {
-    0% {
-        opacity: 0;
+.bike__foot {
+    grid-area: 1 / 2 / span 2;
+    text-align: right;
+}
+
+.bike__foot > span {
+    display: block;
+}
+
+.bike__foot strong {
+    color: var(--navy);
+    font-size: 1.0625rem;
+    font-weight: 800;
+}
+
+.bike__foot a {
+    font-size: 0.9375rem;
+    font-weight: 800;
+}
+
+.bike__foot a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.bike:active {
+    background: var(--teal-wash);
+}
+
+.bike--bus,
+.bike--bus:active {
+    border: 0;
+    background: var(--navy);
+    color: #fff;
+}
+
+.bike--bus h3,
+.bike--bus .bike__type {
+    color: #fff;
+}
+
+.bike--bus dl {
+    grid-area: 1 / 2 / span 2;
+}
+
+.bike--bus dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.bike--bus dd {
+    color: var(--teal);
+    font-weight: 800;
+}
+
+.bike-rules {
+    margin-block: 0.875rem 1.25rem;
+    color: var(--muted);
+}
+
+.car-hire {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--teal-wash);
+}
+
+.car-hire p {
+    margin-top: 0.25rem;
+}
+
+.car-hire dl div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.375rem;
+}
+
+.car-hire dl div + div {
+    border-top: 1px solid rgba(17, 52, 72, 0.14);
+}
+
+.car-hire dd {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+/* ---------- Phòng nghỉ ---------- */
+.room {
+    width: 80vw;
+    max-width: 340px;
+}
+
+.room img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+.room h3 {
+    margin-top: 0.75rem;
+}
+
+.room__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+}
+
+.room__links a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--field);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------- Phản hồi ---------- */
+.reviews {
+    align-items: flex-start;
+}
+
+.reviews a {
+    width: min(460px, 86vw);
+    padding: 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.reviews img {
+    width: 100%;
+}
+
+.lightbox {
+    width: min(900px, 100vw - 1rem);
+    max-width: none;
+    padding: 3.25rem 0.75rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius);
+}
+
+.lightbox::backdrop {
+    background: rgba(11, 37, 53, 0.85);
+}
+
+/* Điện thoại: giữ chữ đủ lớn, vuốt ngang để đọc */
+.lightbox img {
+    width: 100%;
+    min-width: 620px;
+    max-width: none;
+}
+
+.lightbox button {
+    position: absolute;
+    top: 0.125rem;
+    right: 0.125rem;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* ---------- Về Dương, liên hệ ---------- */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.about__photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: 50% 32%;
+}
+
+.about p {
+    max-width: 38rem;
+    margin-top: 0.625rem;
+}
+
+.contact-list {
+    margin-top: 1rem;
+}
+
+.contact-list li {
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.contact-list span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+
+.contact-list a {
+    display: inline-block;
+    padding-block: 0.625rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.channels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.channels a {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    column-gap: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.channels a + a {
+    border-top: 1px solid var(--line);
+}
+
+.channels .icon {
+    grid-row: span 2;
+    align-self: center;
+    color: var(--teal-ink);
+    font-size: 1.5rem;
+}
+
+.channels strong {
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.site-footer {
+    padding-block: 1.25rem calc(1.25rem + var(--bar-h) + env(safe-area-inset-bottom));
+    background: var(--navy);
+    color: #d6e2e9;
+    font-size: 0.9375rem;
+}
+
+.site-footer .wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* ---------- Thanh cố định cuối màn hình (điện thoại) ---------- */
+.quick-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--navy);
+    box-shadow: 0 -2px 12px rgba(11, 37, 53, 0.25);
+}
+
+.quick-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--bar-h);
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.quick-bar .quick-bar__price {
+    background: var(--teal);
+    color: var(--navy-deep);
+}
+
+.quick-bar__zalo,
+.quick-bar__send {
+    background: var(--zalo);
+}
+
+.quick-bar .quick-bar__total,
+.quick-bar .quick-bar__send,
+.quick-bar.is-quote a {
+    display: none;
+}
+
+.quick-bar.is-quote {
+    grid-template-columns: 3fr 2fr;
+}
+
+.quick-bar.is-quote .quick-bar__send {
+    display: flex;
+}
+
+.quick-bar.is-quote .quick-bar__total {
+    display: block;
+    padding: 0.4375rem var(--gutter);
+    line-height: 1.2;
+}
+
+.quick-bar__total span {
+    display: block;
+    color: #d6e2e9;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.quick-bar__total strong {
+    color: var(--teal);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Máy có chuột ---------- */
+@media (hover: hover) {
+    .btn--teal:hover {
+        background: var(--teal-hover);
     }
 
-    100% {
-        opacity: 1;
+    .btn--ghost:hover {
+        background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn--line:hover,
+    .chips button:hover,
+    .chips label:hover span,
+    .tour-tabs button:hover,
+    .room__links a:hover,
+    .reviews a:hover {
+        border-color: var(--teal);
+    }
+
+    .site-nav a:hover {
+        color: var(--teal);
+    }
+
+    .price-pick:hover,
+    .channels a:hover,
+    .bike:not(.bike--bus):hover {
+        background: var(--teal-wash);
     }
 }
 
-.navbar-custom .dropdown-toggle:focus { /* removes dropdown outline on focus  */
-	outline: 0;
-}
-
-.navbar-custom .dropdown-menu {
-	margin-top: 0;
-	border: none;
-	border-radius: 0.25rem;
-	background-color: #113448;
-}
-
-.navbar-custom .dropdown-item {
-	color: #fff;
-	text-decoration: none;
-}
-
-.navbar-custom .dropdown-item:hover {
-	background-color: #113448;
-}
-
-.navbar-custom .dropdown-item .item-text {
-	font: 600 0.875rem/0.875rem "Nunito";
-}
-
-.navbar-custom .dropdown-item:hover .item-text {
-	color: #14bf98;
-}
-
-.navbar-custom .dropdown-items-divide-hr {
-	width: 100%;
-	height: 1px;
-	margin: 0.75rem auto 0.75rem auto;
-	border: none;
-	background-color: #b5bcc4;
-	opacity: 0.2;
-}
-/* end of dropdown menu */
-
-.navbar-custom .social-icons {
-	display: none;
-}
-
-.navbar-custom .navbar-toggler {
-	border: none;
-	color: #fff;
-	font-size: 2rem;
-}
-
-.navbar-custom button[aria-expanded='false'] .navbar-toggler-awesome.fas.fa-times{
-	display: none;
-}
-
-.navbar-custom button[aria-expanded='false'] .navbar-toggler-awesome.fas.fa-bars{
-	display: inline-block;
-}
-
-.navbar-custom a[aria-expanded='false'] {
-	display: none;
-}
-
-.navbar-custom button[aria-expanded='true'] .navbar-toggler-awesome.fas.fa-bars{
-	display: none;
-}
-
-.navbar-custom button[aria-expanded='true'] .navbar-toggler-awesome.fas.fa-times{
-	display: inline-block;
-	margin-right: 0.125rem;
-}
-
-
-/*********************/
-/*    04. Header     */
-/*********************/
-
-/* Mobile: ẩn carousel, dùng ảnh tĩnh */
-@media (max-width: 767px) {
-	.carousel {
-		display: none;
-	}
-
-	/* Ảnh nền mobile: trải full header như background */
-	.mobile-header-image {
-		display: block;
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		overflow: hidden;
-		z-index: 0;
-	}
-
-	.mobile-header-image img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-	}
-
-	/* Text overlay: phủ toàn bộ header, căn giữa nội dung */
-	.header .header-content {
-		top: 0 !important;
-		left: 0 !important;
-		right: 0 !important;
-		bottom: 0 !important;
-		padding: 1.5rem !important;
-		z-index: 1;
-	}
-
-	.header .text-container {
-		padding: 1.75rem 1.5rem;
-		background: rgba(0, 0, 0, 0.48);
-		border-radius: 0.625rem;
-		backdrop-filter: blur(3px);
-		-webkit-backdrop-filter: blur(3px);
-		width: 100%;
-	}
-
-	.header h1 {
-		font-size: 1.75rem !important;
-		line-height: 2.15rem !important;
-		margin-bottom: 0.75rem;
-	}
-
-	.header .p-large {
-		font-size: 0.97rem;
-		line-height: 1.5;
-		margin-bottom: 1.25rem;
-	}
-}
-
-/* Desktop/tablet: ẩn ảnh tĩnh mobile, dùng carousel */
-@media (min-width: 768px) {
-	.mobile-header-image {
-		display: none;
-	}
-}
-
-.header {
-	/* background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('../images/header/1.jpg') center center no-repeat; */
-	background-size: cover;
-	height: 100vh;
-	overflow: hidden;
-	position: relative;
-}
-
-.header .header-content {
-	padding-top: 8rem;
-	padding-bottom: 2.125rem;
-	text-align: center;
-	position: absolute;
-	z-index: 9999;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	top: 10%;
-	left: 15%;
-	right: 15%;
-	bottom: 10%;
-}
-
-.header .text-container {
-	margin-bottom: 3rem;
-	background: rgba(0, 0, 0, 0.35);
-	padding: 2rem 2.5rem;
-	border-radius: 0.5rem;
-	backdrop-filter: blur(2px);
-}
-
-.header h1 {
-	margin-bottom: 0.5rem;
-	color: #fff;
-}
-
-.header .p-large {
-	margin-bottom: 2rem;
-	color: #edecec;
-	font-family: "Nunito";
-	font-weight: bold;
-	font-size: larger;
-}
-
-.header .btn-solid-lg {
-	margin-right: 0.5rem;
-	margin-bottom: 1.25rem;
-}
-
-.header .carousel-item img {
-	height: 100%;
-	width: 100%;
-	object-fit:cover;
-}
-
-/*********************/
-/*     05. Intro     */
-/*********************/
-.basic-1 .container {
-	max-width: 75vw;
-}
-
-.basic-1 {
-	padding-top: 6.5rem;
-	padding-bottom: 3rem;
-}
-
-.basic-1 .text-container {
-	margin-bottom: 3rem;
-}
-
-.basic-1 .section-title {
-	margin-bottom: 0.5rem;
-}
-
-.basic-1 h2 {
-	margin-bottom: 1.375rem;
-}
-
-.basic-1 .testimonial-author {
-	color: #484a46;
-}
-
-/* Hover Animation */
-.basic-1 .image-container {
-	width: 100%;
-	overflow: hidden;
-	border-radius: 0.25rem;
-}
-
-.basic-1 .image-container img {
-	margin: 0;
-	border-radius: 0.25rem;
-	transition: all 0.3s;
-}
-
-.basic-1 .image-container:hover img {
-	-moz-transform: scale(1.15);
-	-webkit-transform: scale(1.15);
-	transform: scale(1.15);
-} 
-/* end of hover animation */
-
-
-/***************************/
-/*     06. Description     */
-/***************************/
-.cards-1 {
-	padding-top: 3rem;
-	padding-bottom: 2.875rem;
-}
-
-.cards-1 .card {
-	margin-bottom: 2.5rem;
-	border: none;
-	text-align: center;
-}
-
-.cards-1 .fa-stack {
-	width: 6rem;
-	height: 6rem;
-	margin-right: auto;
-	margin-bottom: 1rem;
-	margin-left: auto;
-	line-height: 6rem;
-	text-align: left;
-}
-
-.cards-1 .fa-stack .hexagon {
-	position: absolute;
-	width: 6rem;
-	height: 6rem;
-	background: url('../images/hexagon-green.svg') center center no-repeat;
-	background-size: 6rem 6rem;
-}
-
-.cards-1 .fa-stack-1x {
-	color: #fff;
-	font-size: 2rem;
-}
-
-.cards-1 .card-body {
-	padding: 0;
-}
-
-.cards-1 .card-title {
-	margin-bottom: 0.625rem;
-}
-
-
-/************************/
-/*     07. Services     */
-/************************/
-.cards-2 {
-	padding-top: 6.625rem;	
-	padding-bottom: 1.25rem;	
-	background-color: #fbfbfb;
-}
-
-#services .container {
-	display: grid;
-    justify-content: center;
-	max-width: 80vw;
-}
-
-#services .container .row {
-	width: 80vw;
-}
-
-#services .container .title {
-	height: 85px;
-}
-
-#services .tour-detail {
-	display: grid;
-    justify-content: center;
-}
-
-#services .card .card-body li {
-	justify-content: left;
-}
-
-#services .card .card-body .fas {
-	font-size: large;
-}
-
-#services .moto .card .card-body {
-	padding-left: 0.8rem;
-	padding-right: 0.8rem;
-}
-
-#services .button-container a {
- font-size: large;
-}
-
-@media (min-width: 768px) {
-	#services h2 {
-		width: 50%;
-	}
-}
-
-#services h2 {
-	border-bottom: 1px dotted #14bf98;
-	margin: auto;
-}
-
-.cards-2 .section-title {
-	margin-bottom: 0.5rem;
-	text-align: center;
-}
-
-.cards-2 h2 {
-	margin-bottom: 3.25rem;
-	text-align: center;
-}
-
-.cards-2 .card {
-	margin-bottom: 2.625rem;
-	border: none;
-	background-color: transparent;
-}
-
-.cards-2 .card-image img {
-	border-top-left-radius: 0.375rem;
-	border-top-right-radius: 0.375rem;
-}
-
-.cards-2 .card-body {
-	padding: 2.25rem 2rem 2.125rem 2rem;
-	border: 1px solid #ebe8e8;
-	border-bottom-left-radius: 0.375rem;
-	border-bottom-right-radius: 0.375rem;
-	background-color: #fff;
-}
-
-.cards-2 h3 {
-	margin-bottom: 0.75rem;
-	text-align: center;
-}
-
-.cards-2 .list-unstyled {
-	margin-bottom: 1.5rem;
-}
-
-.cards-2 .list-unstyled .fas {
-	color: #14bf98;
-	font-size: 0.5rem;
-	line-height: 1.375rem;
-}
-
-.cards-2 .list-unstyled .media-body {
-	margin-left: 0.625rem;
-}
-
-/* .cards-2 .list-unstyled .fas {
-	font-size: larger !important;
-	color: red;
-	text-decoration: line-through;
-	text-decoration-style: wavy;
-	text-decoration-color: black;
-} */
-
-.cards-2 .price {
-	margin-bottom: 0.25rem;
-	color: #484a46;
-	font: 700 1.5rem/2rem "Nunito";
-	text-align: center;
-	color: red;
-}
-
-.cards-2 .price span {
-	color: red;
-}
-
-.cards-2 .button-container {
-	margin-top: -1.375rem;
-	text-align: center;
-}
-
-.cards-2 .btn-solid-reg:hover {
-	background-color: #fff;
-}
-
-/*************************/
-/*      Header detail     */
-/*************************/
-#schedule .header-detail {
-	width: 100%;
-	display: flex;
-	justify-content: center;
-}
-
-#schedule .header-detail .title {
-	width: 50%;
-	border-bottom: 1px dotted #14bf98;
-}
-
-/*************************/
-/*     08. Accordion     */
-/*************************/
-/* #detail1 .area-1 {
-	height: 27rem;
-	background: url('../images/details-1-background.jpg') center center no-repeat;
-	background-size: cover;
-} */
-
-.accordion .accordion-container {
-	max-width: 90%;
-	margin-right: auto;
-	margin-left: auto;
-	/* padding-top: 6.375rem; */
-	/* padding-bottom: 1.5rem; */
-}
-
-.accordion h2 {
-	margin-bottom: 1.625rem;
-}
-
-.accordion .item {
-	margin-bottom: 0.75rem;
-}
-
-.accordion h4 {
-	margin-bottom: 0;
-}
-
-.accordion span[aria-expanded="true"] .circle-numbering,
-.accordion span[aria-expanded="false"] .circle-numbering {
-	display: inline-block;
-	width: 1.75rem;
-	height: 1.75rem;
-	margin-right: 0.875rem;
-	margin-left: 0.875rem;
-	border: 0.125rem solid #14bf98;
-	border-radius: 50%;
-	background-color: #14bf98;
-	color: #fff;
-	font: 600 1rem/1.75rem "Nunito";
-	text-align: center;
-	vertical-align: middle;
-	cursor: pointer;
-	transition: all 0.2s ease;
-}
-
-.accordion span[aria-expanded="false"] .circle-numbering {
-	border: 0.125rem solid #484a46;
-	background-color: transparent;
-	color: #484a46;
-}
-
-.accordion .item:hover span[aria-expanded="false"] .circle-numbering {
-	border: 0.125rem solid #14bf98;
-	color: #14bf98;
-}
-
-.accordion .accordion-title {
-	display: inline-block;
-	width: 70%;
-	margin-top: 0.125rem;
-	margin-bottom: 0.25rem;
-	color: #484a46;
-	font: 600 1.2rem/1.5rem "Nunito";
-	vertical-align: middle;
-	cursor: pointer;
-	transition: all 0.2s ease;
-}
-
-.accordion .item:hover .accordion-title {
-	color: #14bf98;
-}
-
-.accordion span[aria-expanded="true"] .accordion-title {
-	color: #14bf98;
-}
-
-.accordion .accordion-body {
-	margin-left: 3.125rem;
-	margin-right: 3.125rem;
-}
-
-/*************************/
-/*     09. Right to left layout    */
-/*************************/
-.rtl-section {
-	direction: rtl;
-	text-align: right;
-}
-
-.rtl-section .accordion-body {
-	direction: ltr;
-	margin-left: 0 !important;
-}
-
-/*************************/
-/*     09. Tabs    */
-/*************************/
-.tabs .nav {
-	padding-left: 5rem;
-	padding-right: 0;
-}
-
-.tabs .tabs-container {
-	max-width: 90%;
-	margin-right: auto;
-	margin-left: auto;
-	padding-top: 1rem;
-	padding-bottom: 5.75rem;
-}
-
-.tabs .nav-tabs {
-	justify-content: center;
-	margin-bottom: 0.7rem;
-	border-bottom: none;
-}
-
-.tabs .nav-link {
-	margin-right: 1.625rem;
-	margin-bottom: 0.875rem;
-	padding: 0;
-	border: none;
-	border-radius: 0.25rem;
-	color: #c1cace;
-	font: 700 1.375rem/1.375rem "Nunito";
-	text-decoration: none;
-	transition: all 0.2s ease;
-}
-
-.tabs .nav-link:hover,
-.tabs .nav-link.active {
-	color: #14bf98;
-}
-
-.tabs .nav-link .fas {
-	margin-right: 0.125rem;
-	font-size: 0.875rem;
-	vertical-align: 20%;
-}
-
-.tabs #tab-1 .progress-container {
-	margin-top: 1.5rem;
-}
-
-.tabs #tab-1 .progress-container .title {
-	margin-bottom: 0.25rem;
-	color: #484a46;
-	font: 600 0.875rem/1.25rem "Nunito";
-}
-
-.tabs #tab-1 .progress {
-	height: 1.375rem;
-	margin-bottom: 1.125rem;
-	border-radius: 0.125rem;
-	background-color: #f9fafc;
-}
-
-.tabs #tab-1 .progress-bar {
-	display: block;
-	padding-left: 1.5rem;
-	border-radius: 0.125rem;
-	background: linear-gradient(to bottom right, #14bf98, #1bd1a7);
-}
-
-.tabs #tab-1 .progress-bar.first {
-	width: 100%;
-}
-
-.tabs #tab-1 .progress-bar.second {
-	width: 75%;
-}
-
-.tabs #tab-1 .progress-bar.third {
-	width: 90%;
-}
-
-.list-unstyled {
-	margin-bottom: 0;
-	vertical-align: top;
-}
-
-/* .list-unstyled .media {
-	margin-bottom: 2rem;
-} */
-
-.list-unstyled .media-bullet {
-	color: #14bf98;
-	font-weight: 600;
-	font-size: 2rem;
-	line-height: 2rem;
-}
-
-.list-unstyled .media-body {
-	margin-left: 0.875rem;
-}
-
-.list-unstyled .fas {
-	color: #14bf98;
-	font-size: 0.5rem;
-	line-height: 1.375rem;
-}
-
-.list-unstyled .media-body {
-	margin-left: 0.625rem;
-}
-
-.list-unstyled .media-body b {
-	color: #14bf98;
-}
-
-.tabs .image-section-1 {
-	height: 27rem;
-	background: url('../images/schedule/1.jpg') center center no-repeat;
-	background-size: cover;
-}
-
-.tabs .image-section-2 {
-	height: 27rem;
-	background: url('../images/schedule/2.jpg') center center no-repeat;
-	background-size: cover;
-}
-
-.tabs .image-section-3 {
-	height: 27rem;
-	background: url('../images/schedule/3.jpg') center center no-repeat;
-	background-size: cover;
-}
-
-/****************************/
-/*     10. Testimonials     */
-/****************************/
-.slider {
-	padding-top: 6.375rem;
-	padding-bottom: 6.5rem;
-	background-color: #fbfbfb;
-}
-
-.slider h2 {
-	margin-bottom: 0.75rem;
-	text-align: center;
-}
-
-.slider .slider-container {
-	position: relative;
-}
-
-.slider .swiper-container {
-	position: static;
-	width: 90%;
-	text-align: center;
-}
-
-.slider .swiper-button-prev:focus,
-.slider .swiper-button-next:focus {
-	/* even if you can't see it chrome you can see it on mobile device */
-	outline: none;
-}
-
-.slider .swiper-button-prev {
-	left: -0.5rem;
-	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2028%2044'%3E%3Cpath%20d%3D'M0%2C22L22%2C0l2.1%2C2.1L4.2%2C22l19.9%2C19.9L22%2C44L0%2C22L0%2C22L0%2C22z'%20fill%3D'%23787976'%2F%3E%3C%2Fsvg%3E");
-	background-size: 1.125rem 1.75rem;
-}
-
-.slider .swiper-button-next {
-	right: -0.5rem;
-	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2028%2044'%3E%3Cpath%20d%3D'M27%2C22L27%2C22L5%2C44l-2.1-2.1L22.8%2C22L2.9%2C2.1L5%2C0L27%2C22L27%2C22z'%20fill%3D'%23787976'%2F%3E%3C%2Fsvg%3E");
-	background-size: 1.125rem 1.75rem;
-}
-
-.slider .card {
-	position: relative;
-	border: none;
-	background-color: transparent;
-}
-
-.slider .card-image {
-	width: 100%;
-	max-width: 100%;
-	height: auto;
-	display: block;
-	margin-right: auto;
-	margin-bottom: 0.25rem;
-	margin-left: auto;
-	border-radius: 0.375rem;
-	object-fit: cover;
-}
-
-.slider .card .card-body {
-	padding-bottom: 0;
-}
-
-.slider .testimonial-text {
-	margin-bottom: 0.625rem;
-}
-
-.slider .testimonial-author {
-	color: #484a46;
-}
-
-.feedback-image {
-	display: flex;
-	justify-content: center;
-}
-
-.swiper-slide a {
-	text-decoration: none;
-	color: #14bf98;
-}
-
-
-/**********************/
-/*     11. Call Me    */
-/**********************/
-.form-1 {
-	padding-top: 6.625rem;	
-	padding-bottom: 5.625rem;	
-	background-color: #153e52;
-}
-
-.form-1 .text-container {
-	margin-bottom: 4rem;
-}
-
-.form-1 .section-title {
-	margin-bottom: 0.5rem;
-}
-
-.form-1 h2 {
-	margin-bottom: 1.375rem;
-	color: #fff;
-}
-
-.form-1 .list-unstyled .fas {
-	color: #14bf98;
-	font-size: 0.5rem;
-	line-height: 1.375rem;
-}
-
-.form-1 .list-unstyled .media-body {
-	margin-left: 0.625rem;
-}
-
-.form-1 .label-control {
-	color: #fff;
-}
-
-.form-1 .form-control-input,
-.form-1 .form-control-select {
-	border: 1px solid #39728f;
-	background-color: #2a5d77;
-	color: #fff;
-}
-
-.form-1 .form-control-textarea {
-	border: 1px solid #39728f;
-	background-color: #2a5d77;
-	color: #fff;
-}
-
-.form-1 .form-control-input:focus,
-.form-1 .form-control-input:hover,
-.form-1 .form-control-select:focus,
-.form-1 .form-control-select:hover,
-.form-1 .form-control-textarea:focus,
-.form-1 .form-control-textarea:hover {
-	border: 1px solid #fff;
-}
-
-#lmsgSubmit.h3.text-center.tada.animated,
-#lmsgSubmit.h3.text-center {
-	color: #fff;
-}
-
-.form-1 .help-block.with-errors .list-unstyled {
-	color: #dfe5ec;
-}
-
-
-
-
-/**********************************/
-/*     13. Project Lightboxes     */
-/**********************************/
-.lightbox-basic {
-	position: relative;
-	max-width: 62.5rem;
-	margin: 2.5rem auto;
-	padding: 1.5625rem;
-	border-radius: 0.25rem;
-	background: #fff;
-	text-align: left;
-}
-
-.lightbox-basic img {
-	margin-right: auto;
-	margin-bottom: 2rem;
-	margin-left: auto;
-	border-radius: 0.25rem;
-}
-
-.lightbox-basic .line-heading {
-	width: 3rem;
-	height: 1px;
-	margin-top: 0;
-	margin-bottom: 0.625rem;
-	margin-left: 0;
-	border: none;
-	background-color: #14bf98;
-}
-
-.lightbox-basic h6 {
-	margin-bottom: 2rem;
-}
-
-.lightbox-basic .testimonial-container {
-	margin-top: 1.75rem;
-	margin-bottom: 2.125rem;
-	padding: 1.125rem 1.5rem 1.125rem 1.5rem;
-	border-radius: 0.25rem;
-	background-color: #fbfbfb;
-}
-
-.lightbox-basic .testimonial-text {
-	margin-bottom: 0.5rem;
-}
-
-.lightbox-basic .testimonial-author {
-	margin-bottom: 0;
-}
-
-.lightbox-basic .btn-solid-reg,
-.lightbox-basic .btn-outline-reg {
-	margin-right: 0.375rem;
-	margin-bottom: 1rem;
-}
-
-.lightbox-basic a.mfp-close.as-button {
-	position: relative;
-	width: auto;
-	height: auto;
-	margin-right: 0.5rem;
-	color: #484a46;
-	opacity: 1;
-}
-
-.lightbox-basic a.mfp-close.as-button:hover {
-	color: #f2f2f2;
-}
-
-.lightbox-basic button.mfp-close.x-button {
-	position: absolute;
-	top: -0.375rem;
-	right: -0.375rem;
-	width: 2.75rem;
-	height: 2.75rem;
-}
-
-/********************/
-/*     14. Team     */
-/********************/
-.basic-2 {
-	padding-top: 6.375rem;
-	padding-bottom: 3.375rem;
-	background-color: #fbfbfb;
-	text-align: center;
-}
-
-.basic-2 h2 {
-	margin-bottom: 0.75rem;
-}
-
-.basic-2 .team-member {
-	display: inline-block;
-	max-width: 13rem;
-	margin-right: 1.5rem;
-	margin-bottom: 3.5rem;
-	margin-left: 1.5rem;
-}
-
-/* Hover Animation */
-.basic-2 .image-wrapper {
-	overflow: hidden;
-	margin-bottom: 1.5rem;
-}
-
-.basic-2 .image-wrapper img {
-	margin: 0;
-	transition: all 0.3s;
-}
-
-.basic-2 .image-wrapper:hover img {
-	-moz-transform: scale(1.15);
-	-webkit-transform: scale(1.15);
-	transform: scale(1.15);
-} 
-/* end of hover animation */
-
-.basic-2 .team-member .p-large {
-	margin-bottom: 0.25rem;
-}
-
-.basic-2 .team-member .job-title {
-	margin-bottom: 0.75rem;
-	color: #484a46;
-	font: 700 1rem/1.375rem "Nunito";
-}
-
-.basic-2 .fa-stack {
-	width: 1.75rem;
-	height: 1.75rem;
-	margin-right: 0.125rem;
-	margin-left: 0.125rem;
-}
-
-.basic-2 .fa-stack .hexagon {
-	position: absolute;
-	left: 0;
-	width: 1.75rem;
-	height: 1.75rem;
-	background: url('../images/hexagon-green.svg') center center no-repeat;
-	background-size: 1.75rem 1.75rem;
-	transition: all 0.2s ease;
-}
-
-.basic-2 .fa-stack:hover .hexagon {
-	background: url('../images/hexagon-white.svg') center center no-repeat;
-	background-size: 1.75rem 1.75rem;
-}
-
-.basic-2 .fa-stack-1x {
-	font-size: 0.6875rem;
-	line-height: 1.75rem;
-	color: #fff;
-	transition: all 0.2s ease;
-}
-
-.basic-2 .fa-stack:hover .fa-stack-1x {
-	color: #14bf98;
-}
-
-
-/*********************/
-/*     15. About     */
-/*********************/
-.container-about {
-	width: min(80vw, 1200px);
-	margin: auto;
-}
-.counter {
-	padding-top: 6.875rem;
-	padding-bottom: 5.25rem;
-}
-
-.counter .image-container {
-	margin-bottom: 3rem;
-}
-
-.counter .image-container img {
-	border-radius: 0.25rem;
-}
-
-.counter .section-title {
-	margin-bottom: 0.5rem;
-}
-
-.counter h2 {
-	margin-bottom: 1.375rem;
-}
-
-.counter .list-unstyled {
-	margin-bottom: 1.5rem;
-}
-
-.counter .list-unstyled .fas {
-	color: #14bf98;
-	font-size: 0.5rem;
-	line-height: 1.375rem;
-}
-
-.counter .list-unstyled .media-body {
-	margin-left: 0.625rem;
-}
-
-.counter #counter {
-	text-align: center;
-}
-
-.counter #counter .cell {
-	display: inline-block;
-	width: 9.5rem;
-	margin-bottom: 0.75rem;
-}
-
-.counter #counter .counter-value {
-	display: inline-block;
-	margin-bottom: 0.125rem;
-	color: #14bf98;
-	font: 700 2.875rem/3.25rem "Nunito";
-	vertical-align: middle;
-}
-
-.counter #counter .counter-info {
-	display: inline-block;
-	margin-left: 0.5rem;
-	font-size: 0.875rem;
-	line-height: 1.25rem;
-	vertical-align: middle;
-}
-
-.about-left {
-	display: flex;
-	align-items: center;
-}
-
-.social-link {
-	display: flex;
-	align-items: center;
-}
-
-/***********************/
-/*     16. Contact     */
-/***********************/
-.container-footer .content-footer {
-	width: min(80vw, 1100px);
-	margin: auto;
-	color: #fff;
-	padding: 3.5rem 0;
-}
-
-.form-2 {
-	/* padding-top: 6.625rem; */
-	/* padding-bottom: 5.625rem; */
-	background-color: #fbfbfb;
-}
-
-.form-2 .text-container {
-	margin-bottom: 3rem;
-}
-
-.form-2 .section-title {
-	margin-bottom: 0.5rem;
- }
-
-.form-2 h2 {
-	margin-bottom: 1.375rem;
-}
-
-.form-2 .list-unstyled {
-	margin-bottom: 2.25rem;
-	font-size: 1rem;
-	line-height: 1.625rem;
-}
-
-.form-2 .list-unstyled .fas,
-.form-2 .list-unstyled .fab {
-	margin-right: 0.5rem;
-	font-size: 0.875rem;
-	color: #14bf98;
-}
-
-.form-2 .list-unstyled .fa-phone {
-	vertical-align: 3%;
-}
-
-.form-2 h3 {
-	margin-bottom: 1rem;
-}
-
-.form-2 .fa-stack {
-	margin-right: 0.25rem;
-	margin-bottom: 0.75rem;
-	margin-left: 0.125rem;
-	width: 3.25rem;
-	height: 3.25rem;
-}
-
-.form-2 .fa-stack .hexagon {
-	position: absolute;
-	width: 3.25rem;
-	height: 3.25rem;
-	background: url('../images/hexagon-green.svg') center center no-repeat;
-	background-size: 3.25rem 3.25rem;
-	transition: all 0.2s ease;
-}
-
-.form-2 .fa-stack:hover .hexagon {
-	background: url('../images/hexagon-white.svg') center center no-repeat;
-	background-size: 3.25rem 3.25rem;
-}
-
-.form-2 .fa-stack-1x {
-	font-size: 1.5rem;
-	line-height: 3.25rem;
-	color: #fff;
-	transition: all 0.2s ease;
-}
-
-.form-2 .fa-stack:hover .fa-stack-1x {
-	color: #14bf98;
-}
-
-
-/**********************/
-/*     17. Footer     */
-/**********************/
-.footer {
-	padding-top: 5rem;
-	background-color: #113448;
-}
-
-.footer .text-container {
-	margin-bottom: 2.25rem;
-}
-
-.footer h4 {
-	margin-bottom: 0.75rem;
-	color: #fff;
-}
-
-.footer p,
-.footer ul {
-	font-size: 0.875rem;
-	line-height: 1.375rem;
-}
-
-
-/*************************/
-/*     18. Copyright     */
-/*************************/
-.copyright {
-	padding-top: 1rem;
-	padding-bottom: 0.5rem;
-	background-color: #113448;
-	text-align: center;
-}
-
-.copyright p,
-.copyright a {
-	color: #dfe5ec;
-	text-decoration: none;
-}
-
-
-/**********************************/
-/*     19. Back To Top Button     */
-/**********************************/
-a.back-to-top {
-	position: fixed;
-	z-index: 999;
-	right: 1rem;
-	bottom: 1rem;
-	display: none;
-	width: 2.75rem;
-	height: 2.75rem;
-	border-radius: 50%;
-	background: #14bf98 url("../images/up-arrow.png") no-repeat center 47%;
-	background-size: 1.125rem 1.125rem;
-	text-indent: -9999px;
-	opacity: 0.85;
-	box-shadow: 0 4px 12px rgba(20, 191, 152, 0.4);
-	transition: all 0.2s ease;
-}
-
-a:hover.back-to-top {
-	background-color: #0fa87e;
-	opacity: 1;
-	transform: translateY(-2px);
-	box-shadow: 0 6px 16px rgba(20, 191, 152, 0.5);
-}
-
-/* TikTok icon in fa-stack */
-.tiktok-icon {
-	position: absolute !important;
-	width: 1rem !important;
-	height: 1rem !important;
-	left: 50% !important;
-	top: 50% !important;
-	transform: translate(-50%, -50%) !important;
-}
-
-
-/***************************/
-/*     20. Extra Pages     */
-/***************************/
-.ex-header {
-	padding-top: 8rem;
-	padding-bottom: 5rem;
-	background-color: #153e52;
-	text-align: center;
-}
-
-.ex-header h1 {
-	color: #fff;
-}
-
-.ex-basic-1 {
-	padding-top: 2rem;
-	padding-bottom: 0.875rem;
-	background-color: #fbfbfb;
-}
-
-.ex-basic-1 .breadcrumbs {
-	margin-bottom: 1rem;
-}
-
-.ex-basic-1 .breadcrumbs .fa {
-	margin-right: 0.5rem;
-	margin-left: 0.625rem;
-}
-
-.ex-basic-2 {
-	padding-top: 4.75rem;
-	padding-bottom: 4rem;
-}
-
-.ex-basic-2 h3 {
-	margin-bottom: 1rem;
-}
-
-.ex-basic-2 .text-container {
-	margin-bottom: 3.625rem;
-}
-
-.ex-basic-2 .text-container.last {
-	margin-bottom: 0;
-}
-
-.ex-basic-2 .list-unstyled .fas {
-	color: #14bf98;
-	font-size: 0.5rem;
-	line-height: 1.375rem;
-}
-
-.ex-basic-2 .list-unstyled .media-body {
-	margin-left: 0.625rem;
-}
-
-.ex-basic-2 .form-container {
-	margin-top: 2.5rem;
-}
-
-.ex-basic-2 .btn-outline-reg {
-	margin-top: 1.75rem;
-}
-
-
-/*****************************/
-/*     21. Media Queries     */
-/*****************************/	
-/* Min-width width 768px */
-@media (min-width: 768px) {
-	
-	/* General Styles */
-	.p-heading {
-		width: 85%;
-		margin-right: auto;
-		margin-left: auto;
-	}
-	/* end of general styles */
-
-
-	/* Navigation */
-	.navbar-custom {
-		padding: 2.125rem 1.5rem 2.125rem 2rem;
-		box-shadow: none;
-        background: transparent;
-	}
-
-	.navbar-custom #logo1 {
-		display: block;
-	}
-
-	.navbar-custom #logo2 {
-		display: none;
-	}
-	
-	.navbar-custom .navbar-brand.logo-text {
-		color: #fff;
-	}
-
-	.navbar-custom .navbar-nav {
-		margin-top: 0;
-		margin-bottom: 0;
-	}
-
-	.navbar-custom .nav-item .nav-link {
-		padding: 0.25rem 0.75rem 0.25rem 0.75rem;
-	}
-	
-	.navbar-custom .nav-item .nav-link:hover,
-	.navbar-custom .nav-item .nav-link.active {
-		color: #14bf98;
-	}
-
-	.navbar-custom.top-nav-collapse {
-        padding: 0.375rem 1.5rem 0.375rem 2rem;
-		box-shadow: 0 0.0625rem 0.375rem 0 rgba(0, 0, 0, 0.1);
-		background-color: #113448;
-	}
-
-	.navbar-custom.top-nav-collapse #logo1 {
-		display: none;
-	}
-
-	.navbar-custom.top-nav-collapse #logo2 {
-		display: block;
-	}
-
-	.navbar-custom.top-nav-collapse .navbar-brand.logo-text {
-		color: #fff;
-	}
-
-	.navbar-custom.top-nav-collapse .nav-item .nav-link {
-		color: #fff;
-	}
-	
-	.navbar-custom.top-nav-collapse .nav-item .nav-link:hover,
-	.navbar-custom.top-nav-collapse .nav-item .nav-link.active {
-		color: #14bf98;
-	}
-
-	.navbar-custom .dropdown-menu {
-		padding-top: 1rem;
-		padding-bottom: 1rem;
-		border-top: 0.75rem solid rgba(0, 0, 0, 0);
-		border-radius: 0.25rem;
-		box-shadow: 0 0.25rem 0.375rem 0 rgba(0, 0, 0, 0.03);
-	}
-	
-	.navbar-custom.top-nav-collapse .dropdown-menu {
-		border-top: 0.125rem solid rgba(0, 0, 0, 0);
-	}
-
-	.navbar-custom .dropdown-item {
-		padding-top: 0.25rem;
-		padding-bottom: 0.25rem;
-	}
-
-	.navbar-custom .dropdown-items-divide-hr {
-		width: 84%;
-	}
-	/* end of navigation */
-
-
-	/* Header */
-	.header .header-content {
-		padding-top: 13rem;
-		padding-bottom: 7.5rem;
-	}
-
-	.header h1 {
-		font: 700 3.5rem/4rem "Nunito";
-	}
-	/* end of header */
-
-	/* Details 1 */
-	.accordion .accordion-container {
-		max-width: 70%;
-	}
-	/* end of details 1 */
-
-
-	/* Details 2 */
-	.tabs .tabs-container {
-		max-width: 70%;
-	}
-
-	.tabs #tab-2 .list-unstyled {
-		display: inline-block;
-		width: 45%;
-		margin-top: 0;
-	}
-	
-	.tabs #tab-2 .list-unstyled.first {
-		margin-right: 2rem;
-	}
-	/* end of details 2 */
-
-
-	/* Testimonials */
-	.slider .swiper-button-prev {
-		left: 1rem;
-		width: 1.375rem;
-		background-size: 1.375rem 2.125rem;
-	}
-	
-	.slider .swiper-button-next {
-		right: 1rem;
-		width: 1.375rem;
-		background-size: 1.375rem 2.125rem;
-	}
-	/* end of testimonials */
-
-
-
-
-	/* About */
-	.counter #counter {
-		text-align: left;
-	}
-
-	.counter #counter .cell {
-	}
-	/* end of about */
-
-
-	/* Contact */
-	.form-2 .list-unstyled li {
-		display: inline-block;
-		margin-right: 1rem;
-	}
-
-	.form-2 .list-unstyled .address {
-		display: block;
-	}
-	/* end of contact */
-
-
-	/* Extra Pages */
-	.ex-header {
-		padding-top: 11rem;
-		padding-bottom: 9rem;
-	}
-
-	.ex-basic-2 .form-container {
-		margin-top: 0.5rem;
-	}
-	/* end of extra pages */
-}
-/* end of min-width width 768px */
-
-
-/* Min-width width 992px */
-@media (min-width: 992px) {
-	
-	/* General Styles */
-	.p-heading {
-		width: 80%;
-	}
-	/* end of general styles */
-
-
-	/* Navigation */
-	.navbar-custom .social-icons {
-		display: block;
-		margin-left: 0.5rem;
-	}
-
-	.navbar-custom .fa-stack {
-		margin-left: 0.375rem;
-		font-size: 0.8125rem;
-	}
-
-	.navbar-custom .fa-stack .hexagon {
-		width: 1.625rem;
-		height: 1.625rem;
-		position: absolute;
-		background: url('../images/hexagon-green.svg') center center no-repeat;
-		background-size: 1.625rem 1.625rem;
-		transition: all 0.2s ease;
-	}
-
-	.navbar-custom .fa-stack:hover .hexagon {
-		background: url('../images/hexagon-white.svg') center center no-repeat;
-		background-size: 1.625rem 1.625rem;
-	}
-	
-	.navbar-custom .fa-stack-1x {
-		font-size: 0.6875rem;
-		line-height: 1.625rem;
-		color: #fff;
-		transition: all 0.2s ease;
-	}
-
-	.navbar-custom .fa-stack:hover .fa-stack-1x {
-		color: #14bf98;
-	}
-	/* end of navigation */
-
-
-	/* Header */
-	.header .header-content {
-		padding-top: 14rem;
-		padding-bottom: 15rem;
-	}
-
-	.header .text-container {
-		margin-top: 6.5rem;
-	}
-	/* end of header */
-
-
-	/* Intro */
-	.basic-1 {
-		padding-top: 6.875rem;
-	}
-
-	.basic-1 .text-container {
-		margin-bottom: 0;
-	}
-	/* end of intro */
-
-
-	/* Description */
-	.cards-1 .card {
-		display: inline-block;
-		max-width: 17.5rem;
-		text-align: left;
-		vertical-align: top;
-	}
-	
-	.cards-1 div.card:nth-child(3n+2) {
-		margin-right: 2.5rem;
-		margin-left: 2.5rem;
-	}
-	/* end of description */
-
-
-	/* Services */
-	.cards-2 .card {
-		max-width: 23.25rem;
-		display: inline-block;
-		vertical-align: top;
-	}
-
-	.cards-2 .col-lg-12 div.card:nth-child(3n+2) {
-		margin-right: 1.25rem;
-		margin-left: 1.25rem;
-	}
-	/* end of services */
-
-/********
-* Schedule
-**********/
-	/* Details 1 */
-	.accordion {
-		height: 34.625rem;
-	}
-	
-	.accordion .area-1 {
-		width: 49.2%;
-		height: 100%;
-		display: inline-block;
-	}
-	
-	.accordion .area-2 {
-		width: 49%;
-		height: 100%;
-		display: inline-block;
-		vertical-align: top;
-	}
-	
-	.accordion .accordion-container {
-		max-width: 88%;
-		margin-left: 2rem;
-		padding-bottom: 0;
-	}
-
-	.accordion .accordion-title {
-		width: 85%;
-	}
-	/* end of details 1 */
-
-
-	/* Details 2 */
-	.tabs {
-		height: 36.125rem;
-	}
-
-	.tabs .area-1 {
-		width: 49%;
-		height: 100%;
-		display: inline-block;
-		vertical-align: top;
-	}
-
-	.tabs .area-2 {
-		width: 50%;
-		height: 100%;
-		display: inline-block;
-	}
-
-	.tabs .tabs-container {
-		max-width: 88%;
-		margin-left: 2rem;
-		/* padding-top: 6.75rem; */
-		padding-bottom: 0;
-	}
-
-	.tabs .nav-tabs {
-		justify-content: flex-start;
-	}
-
-	.tabs .accordion-container {
-		max-width: 88%;
-		margin-left: 2rem;
-		padding-bottom: 0;
-	}
-
-	.tabs .accordion-title {
-		width: 85%;
-	}
-	/* end of details 2 */
-
-
-	/* Call Me */
-	.form-1 {
-		padding-top: 7rem;	
-	}
-
-	.form-1 .text-container {
-		margin-bottom: 0;
-	}
-	/* end of call me */
-
-
-	/* Project Lightboxes */
-	.lightbox-basic img {
-		margin-bottom: 0;
-	}
-	
-	.lightbox-basic h3 {
-		margin-top: 0.375rem;
-	}
-
-	.lightbox-basic .btn-solid-reg,
-	.lightbox-basic .btn-outline-reg {
-		margin-bottom: 0;
-	}
-	/* end of project lightboxes */
-
-
-	/* Team */
-	.basic-2 .team-member {
-		width: 12.75rem;
-		max-width: 100%;
-		margin-right: 0.75rem;
-		margin-left: 0.75rem;
-	}
-	/* end of team */
-
-
-	/* About */
-	.counter .image-container {
-		margin-bottom: 0;
-	}
-	/* end of about */
-
-
-	/* Contact */
-	.form-2 {
-		/* padding-top: 6.875rem; */
-	}
-
-	.form-2 .text-container {
-		margin-bottom: 0;
-	}
-	/* end of contact */
-
-
-	/* Extra Pages */
-	.ex-header h1 {
-		width: 80%;
-		margin-right: auto;
-		margin-left: auto;
-	}
-
-	.ex-basic-2 {
-		padding-bottom: 5rem;
-	}
-	/* end of extra pages */
-}
-/* end of min-width width 992px */
-
-
-/* Min-width width 1200px */
-@media (min-width: 1200px) {
-	
-	/* General Styles */
-	.p-heading {
-		width: 80%;
-	}
-	/* end of general styles */
-
-
-	/* Navigation */
-	.navbar-custom {
-		padding-right: 5rem;
-		padding-left: 5rem;
-	}
-
-	.navbar-custom.top-nav-collapse {
-		padding-right: 5rem;
-		padding-left: 5rem;
-	}
-	/* end of navigation */
-
-	
-	/* Header */
-	.header .header-content {
-		padding-top: 14.75rem;
-		padding-bottom: 17.5rem;
-	}
-	/* end of header */
-
-
-	/* Intro */
-	.basic-1 .text-container {
-		margin-top: 1.875rem;
-		margin-right: 3rem;
-	}
-	/* end of intro */
-
-
-	/* Description */
-	.cards-1 .card {
-		max-width: 21rem;
-	}
-
-	.cards-1 div.card:nth-child(3n+2) {
-		margin-right: 2.875rem;
-		margin-left: 2.875rem;
-	}
-	/* end of description */
-
-
-	/* Services */
-	.cards-2 .card {
-		max-width: 25.875rem;
-	}
-
-	.cards-2 .card-body {
-		padding: 2.25rem 2.5rem 2.125rem 2.5rem;
-	}
-
-	.cards-2 .col-lg-12 div.card:nth-child(3n+2) {
-		margin-right: 3rem;
-		margin-left: 3rem;
-	}
-	/* end of services */
-
-
-	/* Details 1 */
-	.accordion .accordion-container {
-		/* max-width: 28rem; */
-		margin-left: 5rem;
-	}
-	/* end of details 1 */
-
-
-	/* Details 2 */
-	.tabs .tabs-container {
-		/* max-width: 95%; */
-		margin-right: 5rem;
-		margin-left: auto;
-	}
-
-	.tabs #tab-2 .media-wrapper.first {
-		margin-right: 2rem;
-	}
-	/* end of details 2 */
-/**************************
-*** END Schedule
-**************************/
-
-	/* Call Me */
-	.form-1 .text-container {
-		margin-top: 1.375rem;
-		margin-right: 1.75rem;
-		margin-left: 3rem
-	}
-
-	.form-1 form {
-		margin-left: 1.75rem;
-		margin-right: 3rem
-	}
-	/* end of call me */
-
-
-
-
-	/* Team */
-	.basic-2 .team-member {
-		width: 14.375rem;
-		margin-right: 1.375rem;
-		margin-left: 1.375rem;
-	}
-	/* end of team */
-
-
-	/* About */
-	.counter {
-		padding-bottom: 6.125rem;
-	}
-
-	.counter .image-container {
-		margin-right: 1.5rem;
-	}
-
-	.counter .text-container {
-		margin-top: 0.375rem;
-		margin-right: 2.5rem;
-		margin-left: 2rem;
-	}
-	/* end of about */
-	
-	
-	/* Contact */
-	.form-2 .text-container {
-		margin-top: 0.875rem;
-		margin-right: 1.5rem;
-	}
-
-	.form-2 form {
-		margin-left: 1.5rem;
-	}
-	/* end of contact */
-
-
-	/* Footer */
-	.footer .text-container.about {
-		margin-right: 5rem;
-	}
-	/* end of footer */
-
-
-	/* Extra Pages */
-	.ex-header h1 {
-		width: 60%;
-		margin-right: auto;
-		margin-left: auto;
-	}
-
-	.ex-basic-2 .form-container {
-		margin-left: 1.75rem;
-	}
-	/* end of extra pages */
-}
-/* end of min-width width 1200px */
-
-
-/* Min-width width 1600px */
-@media (min-width: 1600px) {
-	
-	/* Navigation */
-	.navbar-custom {
-		padding-right: 12rem;
-		padding-left: 12rem;
-	}
-
-	.navbar-custom.top-nav-collapse {
-		padding-right: 12rem;
-		padding-left: 12rem;
-	}
-	/* end of navigation */
-}
-/* end of min-width width 1600px */
-
-
-/* =====================================================
-   CUSTOM RESPONSIVE & DESIGN IMPROVEMENTS
-   Dương Travel - Hà Giang Travel Website
-   ===================================================== */
-
-/* --- General improvements --- */
-html {
-	scroll-behavior: smooth;
-}
-
-/* Card hover effect */
-.cards-2 .card {
-	transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.cards-2 .card:hover {
-	transform: translateY(-5px);
-	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-}
-
-/* Tour card image consistent height */
-.cards-2 .card-image img {
-	width: 100%;
-	height: 220px;
-	object-fit: cover;
-}
-
-/* Tour pricing highlight */
-.cards-2 .price span {
-	font-size: 1.5rem;
-	font-weight: 800;
-}
-
-/* Footer list items */
-.container-footer .list-unstyled .fas,
-.container-footer .list-unstyled .fab {
-	color: #14bf98;
-	width: 1.25rem;
-	margin-right: 0.4rem;
-	flex-shrink: 0;
-	margin-top: 0.15rem;
-}
-
-.container-footer .list-unstyled li {
-	margin-bottom: 0.7rem;
-	display: flex !important;
-	align-items: flex-start;
-	text-align: left;
-	color: rgba(255, 255, 255, 0.9);
-}
-
-.container-footer .list-unstyled li a {
-	color: rgba(255, 255, 255, 0.9);
-	text-decoration: none;
-	transition: color 0.2s;
-}
-
-.container-footer .list-unstyled li a:hover {
-	color: #14bf98;
-}
-
-/* About section image */
-.counter .image-container img {
-	border-radius: 0.5rem;
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-}
-
-/* Intro section image */
-.basic-1 .image-container {
-	overflow: hidden;
-	border-radius: 0.5rem;
-	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-}
-
-.basic-1 .image-container img {
-	margin: 0;
-	border-radius: 0.5rem;
-	transition: transform 0.35s ease;
-	width: 100%;
-	display: block;
-}
-
-.basic-1 .image-container:hover img {
-	transform: scale(1.05);
-}
-
-/* Schedule section */
-#schedule {
-	padding-top: 2.5rem;
-}
-
-/* Copyright */
-.copyright {
-	border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* TikTok icon in fa-stack */
-.tiktok-icon {
-	position: absolute !important;
-	width: 1rem !important;
-	height: 1rem !important;
-	left: 50% !important;
-	top: 50% !important;
-	transform: translate(-50%, -50%) !important;
-}
-
-/* --- Navbar mobile --- */
-@media (max-width: 767px) {
-	.navbar-custom {
-		padding: 0.5rem 1rem;
-	}
-
-	.navbar-collapse {
-		background-color: #113448;
-		padding: 0.5rem 1rem 1rem;
-		border-top: 1px solid rgba(255, 255, 255, 0.1);
-		margin-top: 0.25rem;
-		position: relative;
-		z-index: 1031;
-	}
-
-	.navbar-custom .nav-item .nav-link {
-		font-size: 0.95rem;
-		padding: 0.6rem 0.75rem;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-	}
-
-	.navbar-custom .nav-item:last-child .nav-link {
-		border-bottom: none;
-	}
-
-	.navbar-custom .navbar-toggler {
-		font-size: 1.4rem;
-		padding: 0.4rem 0.6rem;
-	}
-}
-
-/* --- Mobile: Tour cards --- */
-@media (max-width: 767px) {
-	.cards-2 {
-		padding-top: 2.5rem;
-		padding-bottom: 0.5rem;
-	}
-
-	.cards-2 .card {
-		margin-bottom: 1.5rem;
-		max-width: 100%;
-	}
-
-	.cards-2 .card-image img {
-		height: 200px;
-	}
-
-	#services .container {
-		max-width: 100%;
-		padding: 0 1rem;
-	}
-
-	#services .container .row {
-		width: 100%;
-	}
-
-	#services h2 {
-		width: 100%;
-		font-size: 1.4rem;
-	}
-
-	#services .container .title {
-		height: auto;
-		margin-bottom: 0.75rem;
-	}
-}
-
-/* --- Mobile/Tablet: Schedule --- */
-@media (max-width: 991px) {
-	.accordion {
-		height: auto !important;
-	}
-
-	.accordion .area-1 {
-		display: none !important;
-	}
-
-	.accordion .area-2 {
-		width: 100% !important;
-		height: auto;
-		display: block !important;
-	}
-
-	.accordion .accordion-container {
-		max-width: 100%;
-		margin-left: 0;
-		padding: 1rem;
-	}
-
-	.tabs {
-		height: auto !important;
-	}
-
-	.tabs .area-1 {
-		display: none !important;
-	}
-
-	.tabs .area-2 {
-		width: 100% !important;
-		height: auto;
-		display: block !important;
-	}
-
-	.tabs .tabs-container {
-		max-width: 100%;
-		margin-left: 0;
-		margin-right: 0;
-		padding: 1rem 1rem 2rem;
-	}
-
-	.tabs .nav {
-		padding-left: 0;
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		scrollbar-width: none;
-	}
-
-	.tabs .nav::-webkit-scrollbar {
-		display: none;
-	}
-
-	.tabs .nav-link {
-		white-space: nowrap;
-		font-size: 1rem;
-	}
-
-	#schedule .header-detail .title {
-		width: 90%;
-	}
-
-	.accordion .accordion-title {
-		width: 78%;
-		font-size: 1rem;
-	}
-}
-
-/* --- Mobile: Giới thiệu --- */
-@media (max-width: 767px) {
-	.basic-1 {
-		padding-top: 2.5rem;
-		padding-bottom: 1rem;
-	}
-
-	.basic-1 .container {
-		max-width: 95%;
-	}
-
-	.basic-1 .text-container {
-		margin-bottom: 1.5rem;
-	}
-}
-
-/* --- Mobile: About --- */
-@media (max-width: 767px) {
-	.counter {
-		padding-top: 2.5rem;
-		padding-bottom: 2rem;
-	}
-
-	.container-about {
-		width: 95%;
-	}
-
-	.about-left {
-		margin-bottom: 1.5rem;
-	}
-
-	.counter #counter {
-		text-align: center;
-		margin-top: 1rem;
-	}
-}
-
-/* --- Mobile: Feedback slider --- */
-@media (max-width: 767px) {
-	.slider {
-		padding-top: 2.5rem;
-		padding-bottom: 2.5rem;
-	}
-
-	.slider .swiper-container {
-		width: 100%;
-	}
-}
-
-/* --- Mobile: Footer --- */
-@media (max-width: 767px) {
-	.container-footer .content-footer {
-		width: 92%;
-		padding: 2rem 0;
-	}
-
-	.container-footer .col-lg-5 {
-		margin-top: 2rem;
-	}
-
-	.social-link {
-		justify-content: flex-start;
-		align-items: flex-start;
-		flex-direction: column;
-	}
-}
-
-
-/* ============================================================
-   SCHEDULE SECTION
-   ============================================================ */
-
-/* Header */
-.schedule-header-bg {
-	background: linear-gradient(135deg, #113448 0%, #14bf98 100%);
-	padding: 4.5rem 0 3rem;
-	text-align: center;
-}
-.schedule-main-title {
-	color: #fff;
-	font-size: 2.2rem;
-	font-weight: 800;
-	margin-bottom: 0.5rem;
-}
-.schedule-subtitle {
-	color: rgba(255,255,255,0.8);
-	font-size: 1rem;
-	margin-bottom: 0;
-}
-.schedule-body {
-	padding: 2.5rem 0 4rem;
-}
-
-/* Filter Tabs */
-.scat-tabs {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.6rem;
-	margin-bottom: 2rem;
-}
-.scat-btn {
-	background: #fff;
-	border: 2px solid #e0e5ea;
-	border-radius: 2rem;
-	padding: 0.5rem 1.2rem;
-	font-size: 0.85rem;
-	font-weight: 600;
-	color: #4a5568;
-	cursor: pointer;
-	transition: all 0.22s ease;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-}
-.scat-btn span {
-	background: #e0e5ea;
-	color: #4a5568;
-	border-radius: 1rem;
-	padding: 0.1rem 0.5rem;
-	font-size: 0.75rem;
-	font-weight: 700;
-	transition: all 0.22s ease;
-}
-.scat-btn:hover,
-.scat-btn.active {
-	background: #14bf98;
-	border-color: #14bf98;
-	color: #fff;
-}
-.scat-btn:hover span,
-.scat-btn.active span {
-	background: rgba(255,255,255,0.25);
-	color: #fff;
-}
-
-/* Tour Cards */
-.stour-wrap {
-	margin-bottom: 0.85rem;
-}
-.stour-card {
-	background: #fff;
-	border-radius: 0.875rem;
-	box-shadow: 0 3px 14px rgba(0,0,0,0.08);
-	overflow: hidden;
-	transition: box-shadow 0.25s ease;
-}
-.stour-card:hover {
-	box-shadow: 0 6px 22px rgba(0,0,0,0.13);
-}
-.stour-card-md .stour-head {
-	border-left: 4px solid #f0a500;
-}
-.stour-head {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-	padding: 1rem 1.25rem;
-	cursor: pointer;
-	border-left: 4px solid #14bf98;
-	user-select: none;
-	transition: background 0.2s ease;
-}
-.stour-head:hover {
-	background: #f7fdf9;
-}
-.stour-head[aria-expanded="true"] {
-	background: #f7fdf9;
-}
-.stour-badges {
-	display: flex;
-	flex-direction: column;
-	gap: 0.3rem;
-	flex-shrink: 0;
-}
-.sdur-badge {
-	border-radius: 0.4rem;
-	padding: 0.22rem 0.6rem;
-	font-size: 0.75rem;
-	font-weight: 800;
-	text-align: center;
-	min-width: 48px;
-}
-.sdur-2n { background: #e8f8f4; color: #0a9e7e; }
-.sdur-3n { background: #e8f0f8; color: #1a5580; }
-.sdur-4n { background: #fde8ec; color: #c0253e; }
-
-.stype-badge {
-	border-radius: 0.4rem;
-	padding: 0.15rem 0.45rem;
-	font-size: 0.65rem;
-	font-weight: 700;
-	text-align: center;
-	white-space: nowrap;
-}
-.stype-kp { background: #e8f8f4; color: #0a9e7e; }
-.stype-md { background: #fff4e0; color: #b07000; }
-
-.stour-title-wrap {
-	flex: 1;
-}
-.stour-title-wrap h5 {
-	margin: 0 0 0.2rem;
-	font-size: 0.95rem;
-	font-weight: 700;
-	color: #113448;
-}
-.stour-route {
-	font-size: 0.78rem;
-	color: #6c757d;
-}
-.stour-route i {
-	color: #14bf98;
-	margin-right: 0.3rem;
-}
-.stour-caret {
-	color: #adb5bd;
-	transition: transform 0.3s ease;
-	flex-shrink: 0;
-	font-size: 0.85rem;
-}
-.stour-head[aria-expanded="true"] .stour-caret {
-	transform: rotate(180deg);
-}
-
-/* Tour Content - Day Timeline */
-.stour-content {
-	padding: 1rem 1.5rem 1.5rem;
-	border-top: 1px solid #f0f0f0;
-}
-.sday {
-	margin-bottom: 1.2rem;
-}
-.sday:last-child {
-	margin-bottom: 0;
-}
-.sday-note {
-	background: #fffbea;
-	border-left: 3px solid #f0a500;
-	padding: 0.6rem 0.9rem;
-	border-radius: 0 0.4rem 0.4rem 0;
-	font-size: 0.82rem;
-	color: #7a5a00;
-	margin-bottom: 1rem;
-}
-.sday-head {
-	display: flex;
-	align-items: baseline;
-	gap: 0.75rem;
-	margin-bottom: 0.5rem;
-	padding-bottom: 0.4rem;
-	border-bottom: 1px dashed #dee2e6;
-}
-.sday-num {
-	background: #14bf98;
-	color: #fff;
-	border-radius: 0.4rem;
-	padding: 0.2rem 0.65rem;
-	font-size: 0.75rem;
-	font-weight: 800;
-	white-space: nowrap;
-	flex-shrink: 0;
-}
-.sday-title {
-	font-size: 0.88rem;
-	font-weight: 700;
-	color: #113448;
-}
-.sday-list {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-.sday-list li {
-	display: flex;
-	gap: 0.6rem;
-	padding: 0.3rem 0;
-	font-size: 0.83rem;
-	color: #4a5568;
-	border-bottom: 1px solid #f8f9fa;
-	line-height: 1.5;
-}
-.sday-list li:last-child {
-	border-bottom: none;
-}
-.stime {
-	background: #f0fdfb;
-	color: #0a9e7e;
-	border-radius: 0.3rem;
-	padding: 0.05rem 0.45rem;
-	font-size: 0.72rem;
-	font-weight: 700;
-	white-space: nowrap;
-	flex-shrink: 0;
-	align-self: flex-start;
-	margin-top: 0.12rem;
-}
-
-/* Mobile responsive */
-@media (max-width: 575px) {
-	.schedule-main-title { font-size: 1.6rem; }
-	.scat-tabs { gap: 0.4rem; }
-	.scat-btn { font-size: 0.78rem; padding: 0.4rem 0.85rem; }
-	.stour-head { padding: 0.85rem 1rem; gap: 0.7rem; }
-	.stour-title-wrap h5 { font-size: 0.88rem; }
-	.stour-route { font-size: 0.72rem; }
-	.stour-content { padding: 0.8rem 1rem 1.2rem; }
-	.sday-title { font-size: 0.82rem; }
-	.sday-list li { font-size: 0.78rem; }
-}
-
-/* --- Mobile: Back-to-top --- */
-@media (max-width: 767px) {
-	a.back-to-top {
-		width: 2.25rem;
-		height: 2.25rem;
-		right: 0.75rem;
-		bottom: 0.75rem;
-		background-size: 0.9rem 0.9rem;
-	}
-}
-
-/* --- Tablet (768px - 991px) --- */
-@media (min-width: 768px) and (max-width: 991px) {
-	.container-about {
-		width: 95%;
-	}
-
-	.counter {
-		padding-top: 4rem;
-		padding-bottom: 3rem;
-	}
-
-	.basic-1 .container {
-		max-width: 92%;
-	}
-}
-
-/* --- Large screen cap --- */
-@media (min-width: 1400px) {
-	.basic-1 .container {
-		max-width: 1100px;
-	}
-}
-
-
-/* =======================================================
-   WHY CHOOSE US SECTION
-   ======================================================= */
-.why-us {
-	padding: 5rem 0 4rem;
-	background: linear-gradient(160deg, #f5fffe 0%, #edf8f5 100%);
-}
-
-.why-us h2 {
-	margin-bottom: 0.5rem;
-}
-
-.why-us .p-heading {
-	color: #767676;
-	margin-bottom: 0.5rem;
-}
-
-.why-us-grid {
-	margin-top: 2.5rem;
-}
-
-.why-us-item {
-	text-align: center;
-	padding: 2rem 1.5rem 1.75rem;
-	margin-bottom: 1.75rem;
-	background: #fff;
-	border-radius: 0.75rem;
-	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-	transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.6s ease;
-	height: calc(100% - 1.75rem);
-}
-
-.why-us-item:hover {
-	transform: translateY(-7px);
-	box-shadow: 0 14px 36px rgba(20, 191, 152, 0.14);
-}
-
-.why-us-icon {
-	width: 4.25rem;
-	height: 4.25rem;
-	border-radius: 50%;
-	background: linear-gradient(135deg, #14bf98 0%, #0ea87e 100%);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	margin: 0 auto 1.25rem;
-	box-shadow: 0 6px 18px rgba(20, 191, 152, 0.38);
-}
-
-.why-us-icon i {
-	font-size: 1.5rem;
-	color: #fff;
-}
-
-.why-us-item h5 {
-	font-weight: 700;
-	color: #333;
-	margin-bottom: 0.75rem;
-	font-size: 1.05rem;
-}
-
-.why-us-item p {
-	font-size: 0.88rem;
-	color: #666;
-	line-height: 1.65;
-	margin-bottom: 0;
-}
-
-@media (max-width: 767px) {
-	.why-us {
-		padding: 3rem 0 2rem;
-	}
-
-	.why-us-item {
-		height: auto;
-		margin-bottom: 1.25rem;
-	}
-}
-
-
-/* =======================================================
-   FLOATING CONTACT BUTTONS
-   ======================================================= */
-.float-contact {
-	position: fixed;
-	right: 1.25rem;
-	bottom: 5.5rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.65rem;
-	z-index: 998;
-}
-
-.float-btn {
-	width: 3.25rem;
-	height: 3.25rem;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	text-decoration: none;
-	font-size: 1.15rem;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-	transition: transform 0.22s ease, box-shadow 0.22s ease;
-	position: relative;
-}
-
-.float-btn:hover {
-	transform: scale(1.12);
-	box-shadow: 0 7px 22px rgba(0, 0, 0, 0.3);
-	text-decoration: none;
-}
-
-.float-phone {
-	background: #14bf98;
-	color: #fff;
-	animation: pulse-ring 2.2s ease-out infinite;
-}
-
-.float-phone:hover {
-	color: #fff;
-}
-
-.float-facebook {
-	background: #1877f2;
-	color: #fff;
-}
-
-.float-facebook:hover {
-	color: #fff;
-}
-
-/* Tooltip on hover */
-.float-btn::before {
-	content: attr(title);
-	position: absolute;
-	right: calc(100% + 0.7rem);
-	top: 50%;
-	transform: translateY(-50%);
-	background: rgba(20, 20, 20, 0.78);
-	color: #fff;
-	padding: 0.3rem 0.7rem;
-	border-radius: 0.3rem;
-	font-size: 0.78rem;
-	white-space: nowrap;
-	opacity: 0;
-	pointer-events: none;
-	transition: opacity 0.2s;
-}
-
-.float-btn:hover::before {
-	opacity: 1;
-}
-
-@keyframes pulse-ring {
-	0%   { box-shadow: 0 4px 16px rgba(20, 191, 152, 0.4), 0 0 0 0 rgba(20, 191, 152, 0.3); }
-	70%  { box-shadow: 0 4px 16px rgba(20, 191, 152, 0.4), 0 0 0 10px rgba(20, 191, 152, 0); }
-	100% { box-shadow: 0 4px 16px rgba(20, 191, 152, 0.4), 0 0 0 0 rgba(20, 191, 152, 0); }
-}
-
-
-/* =======================================================
-   MOBILE STICKY CTA BAR
-   ======================================================= */
-.mobile-cta-bar {
-	display: none;
-}
-
-@media (max-width: 767px) {
-	.mobile-cta-bar {
-		display: flex;
-		position: fixed;
-		bottom: 0;
-		left: 0;
-		right: 0;
-		z-index: 1000;
-		height: 52px;
-		box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.14);
-	}
-
-	.float-contact {
-		bottom: 4.75rem;
-	}
-
-	/* Extra padding so content isn't hidden behind the sticky bar */
-	.copyright {
-		padding-bottom: 52px;
-	}
-}
-
-.cta-btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.4rem;
-	width: 50%;
-	height: 100%;
-	text-decoration: none;
-	font-weight: 700;
-	font-size: 0.93rem;
-	color: #fff;
-	transition: filter 0.18s;
-	letter-spacing: 0.02em;
-}
-
-.cta-btn:hover {
-	color: #fff;
-	filter: brightness(0.88);
-	text-decoration: none;
-}
-
-.cta-phone {
-	background: #14bf98;
-}
-
-.cta-zalo {
-	background: #0068ff;
-}
-
-.zalo-letter {
-	font-weight: 900;
-	font-size: 1.15rem;
-	font-family: 'Montserrat', sans-serif;
-	letter-spacing: -1px;
-	line-height: 1;
-}
-
-
-/* =======================================================
-   SCROLL FADE-IN ANIMATIONS
-   ======================================================= */
-.animate-on-scroll {
-	opacity: 0;
-	transform: translateY(28px);
-	transition: opacity 0.65s ease, transform 0.65s ease;
-}
-
-.animate-on-scroll.is-visible {
-	opacity: 1;
-	transform: translateY(0);
-}
-
-.animate-left {
-	opacity: 0;
-	transform: translateX(-32px);
-	transition: opacity 0.65s ease, transform 0.65s ease;
-}
-
-.animate-left.is-visible {
-	opacity: 1;
-	transform: translateX(0);
-}
-
-.animate-right {
-	opacity: 0;
-	transform: translateX(32px);
-	transition: opacity 0.65s ease, transform 0.65s ease;
-}
-
-.animate-right.is-visible {
-	opacity: 1;
-	transform: translateX(0);
-}
-
-
-/* =======================================================
-   PRICING SECTION — BẢNG GIÁ (Thiết kế mới — 1 loại giá)
-   ======================================================= */
-
-/* ----- Header banner ----- */
-.pricing-header-bg {
-	background: linear-gradient(135deg, #113448 0%, #14bf98 100%);
-	padding: 4.5rem 0 3.5rem;
-	text-align: center;
-}
-
-.pricing-main-title {
-	color: #fff;
-	font-size: 2.4rem;
-	font-weight: 800;
-	margin-bottom: 0.6rem;
-}
-
-.pricing-subtitle {
-	color: rgba(255,255,255,0.85);
-	font-size: 1.05rem;
-}
-
-/* ----- Pricing section wrapper ----- */
-.pricing-section {
-	padding: 0 0 4rem;
-	background: #f7f9fb;
-}
-
-/* ----- New price cards ----- */
-.new-price-card {
-	background: #fff;
-	border-radius: 1rem;
-	box-shadow: 0 8px 28px rgba(0,0,0,0.1);
-	overflow: hidden;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-	transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.new-price-card:hover {
-	transform: translateY(-6px);
-	box-shadow: 0 16px 42px rgba(0,0,0,0.15);
-}
-
-.npc-header {
-	padding: 1.5rem 1.25rem 1rem;
-	text-align: center;
-}
-
-.npc-header-1 { background: linear-gradient(135deg, #14bf98, #0a9e7e); }
-.npc-header-2 { background: linear-gradient(135deg, #113448, #1a5580); }
-.npc-header-3 { background: linear-gradient(135deg, #e94560, #c0253e); }
-
-.npc-badge {
-	display: inline-block;
-	background: rgba(255,255,255,0.25);
-	color: #fff;
-	border-radius: 2rem;
-	padding: 0.18rem 0.85rem;
-	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 1px;
-	margin-bottom: 0.45rem;
-}
-
-.npc-header h4 {
-	color: #fff;
-	font-weight: 800;
-	margin: 0;
-	font-size: 1.25rem;
-}
-
-.npc-popular {
-	display: inline-block;
-	background: #ffd700;
-	color: #113448;
-	border-radius: 2rem;
-	padding: 0.15rem 0.7rem;
-	font-size: 0.68rem;
-	font-weight: 700;
-	margin-top: 0.45rem;
-}
-
-.npc-body {
-	padding: 0.75rem 1.25rem;
-	flex: 1;
-}
-
-.npc-row {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 0.65rem 0;
-	border-bottom: 1px solid #f0f0f0;
-}
-
-.npc-row:last-child { border-bottom: none; }
-
-.npc-group {
-	color: #555;
-	font-size: 0.88rem;
-}
-
-.npc-group i {
-	color: #14bf98;
-	margin-right: 0.35rem;
-	width: 14px;
-	text-align: center;
-}
-
-.npc-price {
-	font-weight: 700;
-	color: #113448;
-	font-size: 0.9rem;
-	text-align: right;
-	white-space: nowrap;
-}
-
-.npc-price small {
-	font-weight: 400;
-	color: #888;
-	font-size: 0.72rem;
-}
-
-.npc-xe7cho {
-	background: #f0fdfb;
-	border-top: 2px solid #14bf98;
-	padding: 0.65rem 1.25rem;
-	font-size: 0.82rem;
-	color: #333;
-	text-align: center;
-}
-
-.npc-xe7cho i { color: #14bf98; margin-right: 0.3rem; }
-
-.npc-featured {
-	transform: scale(1.03);
-	box-shadow: 0 12px 40px rgba(17,52,72,0.22);
-}
-
-.npc-featured:hover {
-	transform: scale(1.03) translateY(-6px);
-}
-
-/* ----- Included Services Common Box ----- */
-.included-title {
-	font-size: 1.5rem;
-	color: #113448;
-	margin-bottom: 1.5rem;
-}
-
-.included-common {
-	background: linear-gradient(135deg, #e8fdf7 0%, #f0fdf9 100%);
-	border: 1.5px solid rgba(20, 191, 152, 0.3);
-	border-radius: 0.75rem;
-	padding: 1.5rem 2rem;
-	margin-bottom: 0.5rem;
-}
-
-.included-common h5 {
-	color: #14bf98;
-	font-weight: 700;
-	margin-bottom: 1rem;
-}
-
-.included-common ul,
-.included-card-body ul {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-
-.included-common ul li {
-	padding: 0.3rem 0;
-	font-size: 0.9rem;
-	color: #444;
-}
-
-.included-common ul li i,
-.included-card-body ul li i.fas.fa-check {
-	color: #14bf98;
-	margin-right: 0.5rem;
-	width: 1rem;
-}
-
-/* ----- Policy Cards ----- */
-.policy-card {
-	background: #fff;
-	border-radius: 0.75rem;
-	padding: 1.5rem 1.75rem;
-	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-	height: 100%;
-}
-
-.policy-card h5 {
-	font-weight: 700;
-	color: #113448;
-	margin-bottom: 1rem;
-	font-size: 1rem;
-}
-
-.policy-card h5 i {
-	color: #14bf98;
-	margin-right: 0.5rem;
-}
-
-.policy-card ul {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-
-.policy-card ul li {
-	padding: 0.4rem 0;
-	font-size: 0.88rem;
-	color: #555;
-	border-bottom: 1px solid #f0f0f0;
-}
-
-.policy-card ul li:last-child {
-	border-bottom: none;
-}
-
-.policy-card ul li i {
-	color: #14bf98;
-	margin-right: 0.5rem;
-}
-
-/* ----- CTA ----- */
-.pricing-cta-text {
-	color: #666;
-	margin-bottom: 1rem;
-}
-
-/* ----- Pricing mobile responsive ----- */
-@media (max-width: 767px) {
-	.pricing-header-bg {
-		padding: 3rem 0 2.5rem;
-	}
-
-	.pricing-main-title {
-		font-size: 1.7rem;
-	}
-
-	.npc-featured {
-		transform: none;
-		box-shadow: 0 8px 28px rgba(0,0,0,0.1);
-	}
-
-	.npc-featured:hover {
-		transform: translateY(-6px);
-	}
-
-	.included-common {
-		padding: 1.2rem 1rem;
-	}
-}
-
-@media (max-width: 575px) {
-	.npc-price {
-		font-size: 0.82rem;
-	}
-}
-
-
-/* =======================================================
-   ACCOMMODATION SECTION — PHÒNG NGHỈ
-   ======================================================= */
-.accommodation-section {
-	padding: 5rem 0;
-	background: #f8f9fb;
-}
-
-/* ----- Room card ----- */
-.room-card {
-	background: #fff;
-	border-radius: 0.875rem;
-	overflow: hidden;
-	box-shadow: 0 4px 18px rgba(0,0,0,0.08);
-	transition: transform 0.28s ease, box-shadow 0.28s ease;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-}
-
-.room-card:hover {
-	transform: translateY(-5px);
-	box-shadow: 0 12px 32px rgba(20,191,152,0.15);
-}
-
-.room-card-img {
-	height: 130px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 2.5rem;
-	color: #fff;
-	overflow: hidden;
-	flex-shrink: 0;
-}
-
-.room-card-img img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-/* 4 cycling accent colors */
-.room-color-1 { background: linear-gradient(135deg, #14bf98, #0a9e7e); }
-.room-color-2 { background: linear-gradient(135deg, #113448, #1a5580); }
-.room-color-3 { background: linear-gradient(135deg, #f0a500, #e07b00); }
-.room-color-4 { background: linear-gradient(135deg, #e94560, #c0253e); }
-
-.room-card-body {
-	padding: 1rem 1.1rem 1.1rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.6rem;
-	flex: 1;
-}
-
-.room-name {
-	font-weight: 700;
-	color: #113448;
-	font-size: 0.93rem;
-	margin: 0;
-	line-height: 1.3;
-}
-
-.room-book-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.3rem;
-	background: #14bf98;
-	color: #fff;
-	padding: 0.42rem 1rem;
-	border-radius: 0.4rem;
-	font-size: 0.8rem;
-	font-weight: 600;
-	transition: background 0.2s ease;
-	text-decoration: none;
-	text-align: center;
-}
-
-.room-book-btn:hover {
-	background: #0a9e7e;
-	color: #fff;
-	text-decoration: none;
-}
-
-/* ----- Accommodation mobile ----- */
-@media (max-width: 575px) {
-	.room-card-img {
-		height: 110px;
-		font-size: 2rem;
-	}
-
-	.room-name {
-		font-size: 0.85rem;
-	}
+/* ---------- Từ 640px: máy tính bảng, điện thoại xoay ngang ---------- */
+@media (min-width: 640px) {
+    :root {
+        --gutter: 1.5rem;
+        --header-h: 68px;
+    }
+
+    .section {
+        padding-block: 3.5rem;
+    }
+
+    .section-head {
+        margin-bottom: 1.75rem;
+    }
+
+    .section-head p {
+        font-size: 1.0625rem;
+    }
+
+    .brand img {
+        height: 48px;
+    }
+
+    .header-call,
+    .header-zalo {
+        display: inline-flex;
+    }
+
+    .header-zalo {
+        margin-left: auto;
+    }
+
+    .hero__photo {
+        position: static;
+    }
+
+    .hero__photo img {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        height: 100%;
+        object-position: 50% 60%;
+    }
+
+    .hero__photo::after {
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(11, 37, 53, 0.92) 0%, rgba(11, 37, 53, 0.78) 48%, rgba(11, 37, 53, 0.45) 100%);
+    }
+
+    .hero__grid {
+        margin-top: 0;
+        padding-block: 3.5rem;
+    }
+
+    .hero__copy p {
+        margin-block: 1rem 1.5rem;
+        font-size: 1.125rem;
+    }
+
+    .btn-row {
+        display: flex;
+    }
+
+    .btn--lg {
+        padding-inline: 1.5rem;
+        font-size: 1.0625rem;
+    }
+
+    .hero-card {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        background: rgba(17, 52, 72, 0.9);
+    }
+
+    .spots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .spots figure {
+        width: auto;
+        max-width: none;
+    }
+
+    #price-table th,
+    #price-table td {
+        padding-inline: 1rem;
+    }
+
+    #price-table tr > :first-child {
+        padding-left: 1.25rem;
+    }
+
+    .board .chips {
+        padding: 1rem 1.25rem;
+    }
+
+    .calc__form,
+    .quote {
+        padding: 1.75rem;
+    }
+
+    .fields {
+        gap: 1.25rem;
+        margin-top: 1.25rem;
+    }
+
+    .tour-durations {
+        max-width: 28rem;
+    }
+
+    .js .tour-tabs {
+        grid-auto-columns: max-content;
+    }
+
+    .tour-tabs button {
+        padding-inline: 1rem;
+    }
+
+    .board__hint {
+        padding-inline: 1.25rem;
+    }
+
+    .tour__head {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+    }
+
+    .days h4 span {
+        display: inline;
+        margin-right: 0.375rem;
+        font-size: inherit;
+    }
+
+    .days ul li {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .days time {
+        flex: none;
+        width: 7.25rem;
+        font-size: 1rem;
+        line-height: inherit;
+    }
+
+    .bikes {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        overflow: visible;
+        border: 0;
+        background: none;
+    }
+
+    .bike {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+    }
+
+    .bike--bus {
+        background: var(--navy);
+    }
+
+    .bike h3 {
+        order: 1;
+        margin-bottom: 0.375rem;
+        font-size: 1.1875rem;
+    }
+
+    .bike > p {
+        display: block;
+        flex: 1;
+        order: 2;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+    }
+
+    .bike__foot,
+    .bike--bus dl {
+        order: 3;
+        margin-top: 0.75rem;
+    }
+
+    .bike__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .bike-rules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 2rem;
+        margin-block: 1.25rem 1.75rem;
+    }
+
+    .car-hire {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 2.5rem;
+        padding: 1.5rem;
+    }
+
+    .about {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .about__photo {
+        aspect-ratio: 4 / 5;
+    }
+
+    .contact-list li {
+        display: grid;
+        grid-template-columns: 9rem 1fr;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .contact-list span {
+        font-size: 1rem;
+    }
+
+    .channels {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        border: 0;
+    }
+
+    .channels a,
+    .channels a + a {
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+    }
+
+    .quick-bar {
+        display: none;
+    }
+
+    .site-footer {
+        padding-block: 1.5rem;
+    }
+
+    .site-footer .wrap {
+        justify-content: space-between;
+    }
+}
+
+/* ---------- Từ 960px: máy tính ---------- */
+@media (min-width: 960px) {
+    .section {
+        padding-block: 5rem;
+    }
+
+    .hero__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: center;
+        gap: 3.5rem;
+        min-height: min(620px, 80vh);
+    }
+
+    .hero__photo::after {
+        background: linear-gradient(90deg, rgba(11, 37, 53, 0.9) 0%, rgba(11, 37, 53, 0.7) 42%, rgba(11, 37, 53, 0.28) 100%);
+    }
+
+    .hero-card {
+        margin-top: 0;
+        padding: 1.75rem;
+    }
+
+    .hero-card h2 {
+        font-size: 1.375rem;
+    }
+
+    .hero-card ul {
+        margin-block: 1rem 1.25rem;
+    }
+
+    .hero-card__call {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .hero-card__call strong {
+        color: var(--teal);
+        white-space: nowrap;
+        font-size: 1.375rem;
+        font-weight: 800;
+    }
+
+    .intro {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: 3.5rem;
+    }
+
+    .intro__text p {
+        margin-top: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .pricing {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: start;
+        gap: 2.5rem;
+    }
+
+    .calc,
+    .js .calc {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .calc__form,
+    .quote {
+        padding: 2rem;
+    }
+
+    .bikes {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .rooms {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 2rem 1.25rem;
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .room {
+        grid-column: span 2;
+        width: auto;
+        max-width: none;
+    }
+
+    .room--wide {
+        grid-column: span 3;
+    }
+
+    .reviews {
+        margin-inline: 0;
+        padding: 0 0 1rem;
+        scroll-padding-inline: 0;
+        scrollbar-width: auto;
+    }
+
+    .reviews::-webkit-scrollbar {
+        display: block;
+    }
+
+    .about {
+        gap: 3.5rem;
+    }
+
+    .about p {
+        margin-top: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .channels {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- Từ 1100px: menu nằm ngang ---------- */
+@media (min-width: 1100px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .site-nav {
+        position: static;
+        display: flex;
+        gap: 0;
+        margin-inline: auto;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .site-nav a {
+        padding-inline: 0.75rem;
+        border: 0;
+        white-space: nowrap;
+    }
+
+    .header-zalo {
+        margin-left: 0;
+    }
+
+    .channels {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .channels a,
+    .channels a + a {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .channels .icon {
+        align-self: flex-start;
+        margin-bottom: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
 }
